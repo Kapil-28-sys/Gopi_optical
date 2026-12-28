@@ -7767,3 +7767,8 @@ html.lenis.lenis-stopped {
 .words-live-controls>span i{background:#b5b0a7}
 .words-live-progress{background:#d8d2c8}
 .words-live-progress span{background:#BD1B27}
+.best-sellers-static-fallback{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px)}
+.join-hype-static-fallback{max-width:1400px;margin:0 auto;padding:14px clamp(20px,5vw,72px) 80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.from-blog-prerender{padding-top:12px}
+@media(max-width:760px){.best-sellers-static-fallback{grid-template-columns:1fr}.join-hype-static-fallback{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:60px}}
+@media(max-width:639px){.join-hype-static-fallback{grid-template-columns:1fr}.join-hype-static-fallback .hype-card:not(:first-child){display:none}}

@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { Suspense } from "react";
 import { useEffect, useRef, useState } from "react";
 import { A11y, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -14,6 +16,10 @@ const looks = [
   { number: "05", image: "/images/eyeglasses-category.jpg", video: "/vedio/s-n-mainfilm-website-final.mp4", startAt: 14, alt: "Gopi Opticals eyewear styling edit", title: "Made to move with you", type: "ON THE MOVE", position: "center 68%" },
   { number: "06", image: "/images/sunglasses-category.jpg", video: "/vedio/Shunya-Home-page-video.mp4", startAt: 18, alt: "Gopi Opticals sunny day eyewear edit", title: "Your look, your rules", type: "OWN YOUR VIEW", position: "center 70%" },
 ];
+
+function JoinHypeFallback() {
+  return <div className="join-hype-static-fallback" aria-hidden="true">{looks.slice(0, 4).map((look) => <article className={`hype-card hype-card-${look.number}`} key={look.number}><div className="hype-card-image"><Image src={look.image} alt="" fill sizes="320px" /><span className="hype-card-image-shade" /><span className="hype-card-brand"><i>GO</i><b>gopiopticals</b><small>STYLE / {look.number}</small></span><span className="hype-card-caption"><small>{look.type}</small><strong>{look.title}</strong></span></div><div className="hype-card-footer"><span>GOPI / {look.number}</span><span>SEE IT YOUR WAY</span></div></article>)}</div>;
+}
 
 function HypeReel({ look, reduceMotion }) {
   const videoRef = useRef(null);
@@ -69,6 +75,7 @@ export default function JoinTheHypeSection() {
       </motion.header>
 
       <div className="join-hype-slider-wrap">
+        <Suspense fallback={<JoinHypeFallback />}>
         <Swiper
           className="join-hype-swiper"
           modules={[A11y, Keyboard]}
@@ -119,6 +126,7 @@ export default function JoinTheHypeSection() {
             </SwiperSlide>
           ))}
         </Swiper>
+        </Suspense>
       </div>
 
       <div className="join-hype-controls">

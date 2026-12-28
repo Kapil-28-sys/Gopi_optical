@@ -3,6 +3,7 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Suspense } from "react";
 import { useEffect, useRef, useState } from "react";
 import { A11y, Keyboard } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -44,6 +45,10 @@ const bestSellers = [
     detail: "A simple, comfortable way to see clearly.",
   },
 ];
+
+function BestSellersFallback() {
+  return <div className="best-sellers-static-fallback" aria-hidden="true">{bestSellers.map((item) => <article className="best-seller-card" key={item.number}><div className="best-seller-image"><Image src={item.image} alt="" fill sizes="(max-width: 760px) 90vw, 34vw" /><span className="best-seller-badge">BEST SELLER</span></div><div className="best-seller-info"><div className="best-seller-info-copy"><p>{item.type}</p><h3>{item.name}</h3><span>{item.detail}</span></div></div></article>)}</div>;
+}
 
 export default function BestSellersSection() {
   const reduceMotion = useReducedMotion();
@@ -102,6 +107,7 @@ export default function BestSellersSection() {
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.7, ease: [0.2, 0.72, 0.22, 1] }}
       >
+        <Suspense fallback={<BestSellersFallback />}>
         <Swiper
           className="best-sellers-swiper"
           modules={[A11y, Keyboard]}
@@ -141,6 +147,7 @@ export default function BestSellersSection() {
             </SwiperSlide>
           ))}
         </Swiper>
+        </Suspense>
         <div className="best-sellers-progress">
           <span>0{activeSlide + 1}</span><div><i style={{ transform: `scaleX(${(activeSlide + 1) / bestSellers.length})` }} /></div><span>0{bestSellers.length}</span>
         </div>

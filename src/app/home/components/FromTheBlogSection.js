@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useEffect } from "react";
 import gsap from "gsap";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
@@ -93,6 +93,10 @@ const stories = [
   },
 ];
 
+function FromBlogFallback() {
+  return <div className="from-blog-grid from-blog-prerender" aria-hidden="true">{stories.slice(0, 3).map((story) => <article className={`blog-story blog-story-${story.number}`} key={story.number}><div className="blog-story-image"><Image src={story.image} alt="" fill sizes="30vw" style={{ objectPosition: story.position }} /><span className="blog-story-number">JOURNAL / {story.number}</span></div><div className="blog-story-copy"><p>{story.category}</p><h3>{story.title}</h3><span>{story.excerpt}</span></div></article>)}</div>;
+}
+
 export default function FromTheBlogSection() {
   const reduceMotion = useReducedMotion();
   const [swiper, setSwiper] = useState(null);
@@ -126,6 +130,7 @@ export default function FromTheBlogSection() {
         <span className="from-blog-heading-note">Good stories for a clearer point of view.</span>
       </motion.header>
 
+      <Suspense fallback={<FromBlogFallback />}>
       <Swiper
         className="from-blog-slider"
         modules={[A11y, Autoplay, Keyboard]}
@@ -165,6 +170,7 @@ export default function FromTheBlogSection() {
           </SwiperSlide>
         ))}
       </Swiper>
+      </Suspense>
       <div className="from-blog-controls">
         <span className="from-blog-count">{String(activeIndex + 1).padStart(2, "0")} <i /> {String(stories.length).padStart(2, "0")}</span>
         <div className="from-blog-progress" aria-hidden="true"><span style={{ transform: `scaleX(${(activeIndex + 1) / stories.length})` }} /></div>
