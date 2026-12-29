@@ -11,8 +11,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body><SmoothScrollProvider><Header />{children}<Footer /></SmoothScrollProvider></body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning><SmoothScrollProvider><Header />{children}<Footer /></SmoothScrollProvider></body>
     </html>
   );
 }

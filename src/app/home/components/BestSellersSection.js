@@ -61,6 +61,19 @@ export default function BestSellersSection() {
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
+    const openTryOn = () => {
+      setSelectedProduct(bestSellers[0]);
+      setActiveDetail(0);
+      setAdded(false);
+      setShow3D(true);
+      document.getElementById("best-sellers")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener("gopi:open-try-on", openTryOn);
+    if (window.location.hash === "#try-on") openTryOn();
+    return () => window.removeEventListener("gopi:open-try-on", openTryOn);
+  }, []);
+
+  useEffect(() => {
     if (!selectedProduct) return undefined;
     const closeOnEscape = (event) => event.key === "Escape" && setSelectedProduct(null);
     const oldOverflow = document.body.style.overflow;

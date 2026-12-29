@@ -1,17 +1,73 @@
-﻿import Image from "next/image";
+import Image from "next/image";
+import Link from "next/link";
 
 const groups = [
-  { title: "Shop", links: ["Eyeglasses", "Sunglasses", "Contact Lenses", "Special Powers", "Store Locator"] },
-  { title: "Help", links: ["FAQs", "Buying Guide", "Frame Size", "Card EMI", "Contact Us"] },
-  { title: "Company", links: ["About Us", "Careers", "Refer & Earn", "Partner with Us"] },
+  {
+    number: "01",
+    title: "Explore",
+    links: [
+      { label: "Eyeglasses", href: "/eyewearglass" },
+      { label: "Sunglasses", href: "/sunglasses" },
+      { label: "Contact Lenses", href: "/#contact-lenses" },
+      { label: "Special Powers", href: "/#special-powers" },
+      { label: "Store Locator", href: "/#store-locator" },
+    ],
+  },
+  {
+    number: "02",
+    title: "Here to help",
+    links: [
+      { label: "FAQs", href: "/#faqs" },
+      { label: "Buying Guide", href: "/#buying-guide" },
+      { label: "Frame Size", href: "/#frame-size" },
+      { label: "Card EMI", href: "/#card-emi" },
+      { label: "Contact Us", href: "/#contact" },
+    ],
+  },
+  {
+    number: "03",
+    title: "Gopi Opticals",
+    links: [
+      { label: "About Us", href: "/#about" },
+      { label: "Careers", href: "/#careers" },
+      { label: "Refer & Earn", href: "/#refer" },
+      { label: "Partner with Us", href: "/#partners" },
+    ],
+  },
 ];
 
 export default function Footer() {
-  return <footer className="site-footer">
-    <div className="footer-top"><div><a className="brand image-brand footer-brand" href="/" aria-label="Gopi Opticals home"><Image src="/images/gopi_logo.jpg" alt="Gopi Opticals" width={170} height={52} /></a><p>See life clearly.</p></div>
-      {groups.map((group) => <section key={group.title}><h2>{group.title}</h2>{group.links.map((link) => <a key={link} href="#footer">{link}</a>)}</section>)}
-      <section><h2>Stay in the loop</h2><p>Get updates on new collections and offers.</p><a href="#app">Discover our latest frames</a></section>
-    </div><div className="footer-bottom"><span>© 2026 Gopi Opticals</span><div><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div></div>
-  </footer>;
-}
+  return (
+    <footer className="site-footer" id="footer">
+      <div className="footer-top">
+        <div className="footer-brand-block">
+          <Link className="brand image-brand footer-brand" href="/" aria-label="Gopi Opticals home">
+            <Image src="/images/gopi_logo.jpg" alt="Gopi Opticals" width={170} height={52} />
+          </Link>
+          <p className="footer-tagline">See life clearly.</p>
+          <span className="footer-brand-note">Frames for every side of you.</span>
+        </div>
 
+        {groups.map((group) => (
+          <nav className="footer-link-group" key={group.title} aria-label={group.title}>
+            <h2><span>{group.number}</span>{group.title}</h2>
+            {group.links.map((link) => <Link key={link.label} href={link.href}>{link.label}<i aria-hidden="true">↗</i></Link>)}
+          </nav>
+        ))}
+
+        <section className="footer-feature">
+          <span>THE GOPI OPTICALS EDIT</span>
+          <h2>Find your<br /><em>good side.</em></h2>
+          <p>A new point of view is just a frame away.</p>
+          <Link href="/eyewearglass">Explore eyewear <b aria-hidden="true">↗</b></Link>
+          <span className="footer-feature-orbit" aria-hidden="true">G</span>
+        </section>
+      </div>
+
+      <div className="footer-bottom">
+        <span>© 2026 Gopi Opticals <i>·</i> Made to be seen.</span>
+        <div><Link href="/#privacy">Privacy Policy</Link><Link href="/#terms">Terms &amp; Conditions</Link></div>
+      </div>
+    </footer>
+  );
+}
