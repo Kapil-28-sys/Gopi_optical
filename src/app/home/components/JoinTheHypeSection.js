@@ -23,22 +23,37 @@ function JoinHypeFallback() {
 
 function HypeReel({ look, reduceMotion }) {
   const videoRef = useRef(null);
+  const shouldPlayRef = useRef(false);
+  const preparedRef = useRef(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video || reduceMotion) return undefined;
+    const startVideo = () => {
+      if (!shouldPlayRef.current || video.readyState < 1) return;
+      if (!preparedRef.current) {
+        if (Number.isFinite(video.duration) && video.duration > look.startAt) video.currentTime = look.startAt;
+        preparedRef.current = true;
+      }
+      video.play().catch(() => {});
+    };
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }, { threshold: 0.2 });
+      shouldPlayRef.current = entry.isIntersecting;
+      if (entry.isIntersecting) startVideo();
+      else {
+        video.pause();
+        setPlaying(false);
+      }
+    }, { rootMargin: "0px 0px 160px 0px", threshold: 0.12 });
     observer.observe(video);
     return () => observer.disconnect();
-  }, [reduceMotion]);
+  }, [look.startAt, reduceMotion]);
 
   return (
     <video
       ref={videoRef}
-      className="hype-reel-video"
+      className={`hype-reel-video${playing ? " is-playing" : ""}`}
       src={look.video}
       poster={look.image}
       style={{ objectPosition: look.position }}
@@ -50,7 +65,10 @@ function HypeReel({ look, reduceMotion }) {
       onLoadedMetadata={(event) => {
         const video = event.currentTarget;
         if (Number.isFinite(video.duration) && video.duration > look.startAt) video.currentTime = look.startAt;
+        preparedRef.current = true;
+        if (shouldPlayRef.current) video.play().catch(() => {});
       }}
+      onPlaying={() => setPlaying(true)}
     />
   );
 }
@@ -64,10 +82,10 @@ export default function JoinTheHypeSection() {
     <section className="join-hype" id="join-the-hype" aria-labelledby="join-hype-title">
       <motion.header
         className="join-hype-heading"
-        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.6, ease: [0.2, 0.72, 0.22, 1] }}
+        transition={{ duration: 0.45, ease: [0.2, 0.72, 0.22, 1] }}
       >
         <p>GOPI OPTICALS / STYLE JOURNAL</p>
         <h2 id="join-hype-title">Join the <em>Hype</em></h2>
@@ -93,21 +111,21 @@ export default function JoinTheHypeSection() {
           onSwiper={setSwiper}
           onSlideChange={(instance) => setActiveIndex(instance.realIndex)}
         >
-          {looks.map((look, index) => (
+          {looks.map((look) => (
             <SwiperSlide key={look.number}>
               <motion.article
                 className={`hype-card hype-card-${look.number}`}
-                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07, ease: [0.2, 0.72, 0.22, 1] }}
+                transition={{ duration: 0.42, ease: [0.2, 0.72, 0.22, 1] }}
                 onPointerMove={(event) => {
                   if (reduceMotion || event.pointerType === "touch") return;
                   const bounds = event.currentTarget.getBoundingClientRect();
                   const x = (event.clientX - bounds.left) / bounds.width - 0.5;
                   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-                  event.currentTarget.style.setProperty("--hype-tilt-x", `${(x * 7).toFixed(2)}deg`);
-                  event.currentTarget.style.setProperty("--hype-tilt-y", `${(y * -7).toFixed(2)}deg`);
+                  event.currentTarget.style.setProperty("--hype-tilt-x", `${(x * 3).toFixed(2)}deg`);
+                  event.currentTarget.style.setProperty("--hype-tilt-y", `${(y * -3).toFixed(2)}deg`);
                 }}
                 onPointerLeave={(event) => {
                   event.currentTarget.style.setProperty("--hype-tilt-x", "0deg");

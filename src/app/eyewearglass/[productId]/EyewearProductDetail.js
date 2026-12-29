@@ -18,6 +18,7 @@ export default function EyewearProductDetail({ product }) {
   const [added, setAdded] = useState(false);
   const [saved, setSaved] = useState(false);
   const [openDetail, setOpenDetail] = useState("");
+  const [activeImage, setActiveImage] = useState(0);
   const [pincode, setPincode] = useState("");
   const [deliveryMessage, setDeliveryMessage] = useState("");
   const similarRailRef = useRef(null);
@@ -29,6 +30,7 @@ export default function EyewearProductDetail({ product }) {
   const similarProducts = useMemo(() => eyewearProducts.filter((item) => item.id !== product.id).sort((a, b) => Number(b.shape === product.shape) - Number(a.shape === product.shape)).slice(0, 8), [product]);
 
   useEffect(() => {
+    setActiveImage(0);
     try {
       const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
       setSaved(Array.isArray(stored) && stored.includes(product.id));
@@ -115,7 +117,8 @@ export default function EyewearProductDetail({ product }) {
       <div className="eyewear-detail-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/eyewearglass">Eyeglasses</Link><span>/</span><strong>{product.name}</strong></div>
       <section className="eyewear-detail-layout">
         <div className="eyewear-detail-visual" aria-label={`${product.name} image gallery`}>
-          {galleryImages.map((imageProduct, index) => <figure className="eyewear-detail-main-photo" key={imageProduct.id}><Image src={`https://images.pexels.com/photos/${imageProduct.image}/pexels-photo-${imageProduct.image}.jpeg?auto=compress&cs=tinysrgb&w=1600`} alt={`${product.name} product image ${index + 1}`} fill priority={index === 0} sizes="(max-width: 760px) 100vw, 60vw" /><span className="eyewear-gallery-count">0{index + 1} / 0{galleryImages.length}</span></figure>)}
+          <figure className="eyewear-detail-main-photo"><Image src={`https://images.pexels.com/photos/${galleryImages[activeImage].image}/pexels-photo-${galleryImages[activeImage].image}.jpeg?auto=compress&cs=tinysrgb&w=1600`} alt={`${galleryImages[activeImage].name} product image`} fill priority sizes="(max-width: 760px) 100vw, 60vw" /><span className="eyewear-gallery-count">0{activeImage + 1} / 0{galleryImages.length}</span></figure>
+          <div className="eyewear-gallery-thumbnails" role="group" aria-label="Choose product image">{galleryImages.map((imageProduct, index) => <button className={`eyewear-gallery-thumb${activeImage === index ? " active" : ""}`} type="button" key={imageProduct.id} aria-label={`Show product image ${index + 1}`} aria-pressed={activeImage === index} onClick={() => setActiveImage(index)}><Image src={`https://images.pexels.com/photos/${imageProduct.image}/pexels-photo-${imageProduct.image}.jpeg?auto=compress&cs=tinysrgb&w=320`} alt="" fill sizes="(max-width: 760px) 20vw, 100px" /></button>)}</div>
         </div>
         <aside className="eyewear-detail-panel eyewear-sticky-panel">
           <p className="eyewear-detail-kicker">{product.brand} <span>/</span> {product.badge}</p>

@@ -22943,12 +22943,67 @@ textarea {
   }
 }
 
+/* Carry the desktop mega-menu palette and editorial details into the mobile shop sheet. */
+@media(max-width:767px) {
+  .mobile-drawer {
+    color: #f7f3ed;
+    background:
+      radial-gradient(ellipse at 8% 100%, rgba(189, 27, 39, .14), transparent 42%),
+      linear-gradient(165deg, #171411 0%, #241e19 58%, #332a23 100%);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-bottom: 0
+  }
+
+  .mobile-sheet-grip span { background: rgba(255, 255, 255, .4) }
+  .mobile-drawer-heading { border-bottom: 1px solid rgba(255, 255, 255, .14) }
+  .mobile-drawer-heading>div:first-child>span { color: #df777f }
+  .mobile-drawer-heading>div:first-child>small { color: #c9c1b8 }
+  .mobile-drawer-heading>button {
+    border-color: rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .06);
+    color: #fff
+  }
+  .mobile-drawer-category { border-bottom-color: rgba(255, 255, 255, .16) }
+  .mobile-category-row>a { color: #f7f3ed; font-family: Georgia, 'Times New Roman', serif }
+  .mobile-category-row>button,
+  .mobile-category-arrow { color: #f7f3ed }
+  .mobile-category-row>button svg { stroke: currentColor }
+  .mobile-category-submenu { padding-bottom: 18px }
+  .mobile-category-submenu>a:not(.shape-link) {
+    min-height: 48px;
+    border-color: rgba(255, 255, 255, .18);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .07);
+    color: #f1ece5
+  }
+  .mobile-category-submenu>a:not(.shape-link)>span { color: #e36a74 }
+  .mobile-category-submenu>a.shape-link {
+    min-height: 42px;
+    border-color: rgba(255, 255, 255, .21);
+    background: transparent;
+    color: #f7f3ed
+  }
+  .mobile-category-submenu>a:active { background: rgba(189, 27, 39, .22) }
+}
+
 /* Keep the category feature image visible and full width on phones. */
-.category-stage-image { z-index: 0 }
-.category-stage-shade { z-index: 1; pointer-events: none }
+.category-stage-image {
+  z-index: 0
+}
+
+.category-stage-shade {
+  z-index: 1;
+  pointer-events: none
+}
+
 .category-stage-top,
-.category-stage-bottom { z-index: 2 }
-.category-stage-progress { z-index: 3 }
+.category-stage-bottom {
+  z-index: 2
+}
+
+.category-stage-progress {
+  z-index: 3
+}
 
 @media(max-width:760px) {
   .category-experience-layout {
@@ -22974,5 +23029,890 @@ textarea {
     height: 100%
   }
 
-  .category-selector { width: 100%; min-width: 0 }
+  .category-selector {
+    width: 100%;
+    min-width: 0
+  }
+}
+
+/* Responsive polish and overlay ordering for catalog and product screens. */
+
+.mobile-more-links {
+  display: grid;
+  gap: 8px
+}
+
+.mobile-more-links>button {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 14px;
+  border: 1px solid #e8ded5;
+  border-radius: 10px;
+  background: #fff;
+  color: #312922;
+  text-align: left;
+  font: 600 14px/1.2 Arial, sans-serif
+}
+
+.mobile-more-links>button span {
+  display: flex;
+  align-items: center;
+  gap: 12px
+}
+
+.mobile-more-links>button small {
+  color: #a7343c;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: .08em
+}
+
+.mobile-more-links>button>b {
+  color: #b31f2b;
+  font-size: 18px
+}
+
+@media(max-width:767px) {
+  .eyewear-page {
+    padding-top: 68px
+  }
+
+  .eyewear-toolbar {
+    top: 66px
+  }
+
+  .eyewear-detail-page {
+    padding-top: 82px
+  }
+
+  .sunglasses-page {
+    padding-top: 66px
+  }
+
+  .sun-detail-page {
+    padding-top: 82px
+  }
+
+  .eyewear-intro h1 {
+    font-size: clamp(32px, 8.5vw, 36px);
+    line-height: .98
+  }
+
+  .eyewear-intro-text {
+    font-size: clamp(14px, 3.7vw, 15px);
+    line-height: 1.55
+  }
+
+  .eyewear-intro {
+    min-height: 0;
+    padding-top: 34px;
+    padding-bottom: 24px
+  }
+
+  .eyewear-intro-copy {
+    min-width: 0
+  }
+
+  .eyewear-intro-aside {
+    min-width: 84px;
+    padding-left: 9px
+  }
+
+  .eyewear-intro-aside strong {
+    font-size: 28px
+  }
+
+  .eyewear-intro-aside span {
+    font-size: 7px
+  }
+
+  .eyewear-intro-aside small {
+    font-size: 8px
+  }
+
+  .eyewear-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px
+  }
+
+  .eyewear-search {
+    grid-column: 1 / -1;
+    min-height: 44px
+  }
+
+  .eyewear-search input,
+  .eyewear-sort select,
+  .mobile-search-field input,
+  .eyewear-info-content input,
+  .sun-detail-buy input,
+  .mobile-action-panel input,
+  .mobile-action-panel select {
+    font-size: 16px
+  }
+
+  .eyewear-filter-trigger {
+    min-height: 44px;
+    padding-inline: 12px
+  }
+
+  .eyewear-sort {
+    min-height: 44px
+  }
+
+  .eyewear-sort select {
+    min-height: 44px;
+    max-width: 118px
+  }
+
+  .eyewear-results-line {
+    gap: 8px;
+    font-size: 11px
+  }
+
+  .eyewear-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 10px
+  }
+
+  .eyewear-product-photo {
+    aspect-ratio: .78
+  }
+
+  .eyewear-favorite {
+    width: 44px;
+    height: 44px;
+    top: 7px;
+    right: 7px
+  }
+
+  .eyewear-quick-view {
+    min-height: 44px;
+    right: 7px;
+    bottom: 7px;
+    left: 7px;
+    opacity: 1;
+    transform: none
+  }
+
+  .eyewear-product-info {
+    display: flex;
+    min-height: 160px;
+    flex-direction: column;
+    padding: 11px 1px 0
+  }
+
+  .eyewear-product-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px
+  }
+
+  .eyewear-product-title-row h2 {
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.2
+  }
+
+  .eyewear-product-title-row>p {
+    font-size: 13px
+  }
+
+  .eyewear-product-detail {
+    min-height: 31px;
+    font-size: 11px;
+    line-height: 1.4
+  }
+
+  .eyewear-product-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: auto
+  }
+
+  .eyewear-product-open {
+    min-height: 44px;
+    font-size: 11px
+  }
+
+  .eyewear-product-add {
+    min-height: 44px;
+    border: 1px solid #bd1b27;
+    background: transparent;
+    color: #9f1b26;
+    font: 700 11px Arial, sans-serif
+  }
+
+  .eyewear-bag-count {
+    display: none
+  }
+
+  .eyewear-filter-backdrop {
+    align-items: stretch;
+    padding: 0
+  }
+
+  .eyewear-filter-drawer {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh
+  }
+
+  .eyewear-filter-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    min-height: 92px;
+    padding: calc(env(safe-area-inset-top) + 12px) 18px 14px
+  }
+
+  .eyewear-filter-header>button {
+    width: 48px;
+    height: 48px;
+    flex: none
+  }
+
+  .eyewear-filter-scroll {
+    min-height: 0;
+    padding: 0 18px 20px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch
+  }
+
+  .eyewear-filter-option {
+    min-height: 44px;
+    align-items: center
+  }
+
+  .eyewear-filter-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    padding: 12px 18px calc(env(safe-area-inset-bottom) + 12px);
+    background: #fff
+  }
+
+  .eyewear-filter-apply {
+    min-height: 48px
+  }
+
+  .eyewear-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+    overscroll-behavior: contain
+  }
+
+  .eyewear-modal {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    grid-template-columns: 1fr;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: env(safe-area-inset-bottom)
+  }
+
+  .eyewear-modal-close {
+    position: fixed;
+    z-index: 501;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    font-size: 28px
+  }
+
+  .eyewear-modal-photo {
+    min-height: 34dvh;
+    max-height: 40dvh
+  }
+
+  .eyewear-modal-copy {
+    padding: 18px 20px calc(22px + env(safe-area-inset-bottom))
+  }
+
+  .eyewear-modal-copy h2 {
+    font-size: clamp(28px, 8vw, 36px)
+  }
+
+  .sun-hero-copy {
+    min-height: clamp(390px, 115vw, 470px);
+    padding: 55px 22px 66px
+  }
+
+  .sun-hero h1 {
+    font-size: clamp(36px, 10.5vw, 54px);
+    line-height: .98
+  }
+
+  .sun-hero-description {
+    max-width: 30ch;
+    font-size: 14px;
+    line-height: 1.55
+  }
+
+  .sun-hero-image {
+    min-height: clamp(300px, 90vw, 390px)
+  }
+
+  .sun-hero-bottom {
+    top: auto;
+    bottom: 8px;
+    font-size: 9px
+  }
+
+  .sun-collection-heading h2 {
+    font-size: clamp(30px, 9vw, 38px);
+    line-height: 1
+  }
+
+  .sun-collection-heading>p {
+    font-size: 14px;
+    line-height: 1.55
+  }
+
+  .sun-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px 10px
+  }
+
+  .sun-product-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    margin: 0 !important
+  }
+
+  .sun-product-image {
+    width: 100%;
+    aspect-ratio: .78
+  }
+
+  .sun-product-save {
+    width: 44px;
+    height: 44px;
+    top: 6px;
+    right: 6px
+  }
+
+  .sun-product-arrow {
+    display: none
+  }
+
+  .sun-product-info {
+    display: flex;
+    min-height: 150px;
+    flex-direction: column;
+    padding: 10px 1px 0
+  }
+
+  .sun-product-info>p {
+    font-size: 9px;
+    line-height: 1.35
+  }
+
+  .sun-product-info>div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px
+  }
+
+  .sun-product-info>div>a {
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.2
+  }
+
+  .sun-product-add {
+    min-height: 44px;
+    width: 100%;
+    margin-top: auto;
+    border: 1px solid #bd1b27;
+    background: transparent;
+    color: #9f1b26;
+    font: 700 11px Arial, sans-serif
+  }
+
+  .sun-filter-layer {
+    z-index: 500;
+    overflow: hidden
+  }
+
+  .sun-filter-panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 14px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch
+  }
+
+  .sun-filter-panel-head {
+    position: sticky;
+    top: calc(-1 * (env(safe-area-inset-top) + 14px));
+    z-index: 6;
+    margin: calc(-1 * (env(safe-area-inset-top) + 14px)) -18px 0;
+    padding: calc(env(safe-area-inset-top) + 14px) 18px 18px;
+    background: #f8f5ef
+  }
+
+  .sun-filter-panel-head h2 {
+    font-size: clamp(30px, 8vw, 38px)
+  }
+
+  .sun-filter-close {
+    width: 48px;
+    height: 48px;
+    flex: none
+  }
+
+  .sun-filter-group {
+    padding: 16px 0
+  }
+
+  .sun-filter-group h3 {
+    font-size: 16px
+  }
+
+  .sun-audience-options button,
+  .sun-color-filter-list button,
+  .sun-price-filter-list button,
+  .sun-panel-select {
+    min-height: 44px;
+    font-size: 14px
+  }
+
+  .sun-filter-panel-actions {
+    position: sticky;
+    bottom: calc(-1 * (env(safe-area-inset-bottom) + 14px));
+    z-index: 5;
+    padding: 14px 0 calc(env(safe-area-inset-bottom) + 14px);
+    background: #f8f5ef
+  }
+
+  .sun-filter-apply {
+    min-height: 48px
+  }
+
+  .sun-detail-topline {
+    gap: 12px;
+    padding: 14px 18px;
+    font-size: 9px;
+    letter-spacing: .08em
+  }
+
+  .sun-detail-topline>span {
+    text-align: right
+  }
+
+  .sun-detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-inline: 0
+  }
+
+  .sun-detail-gallery {
+    gap: 8px
+  }
+
+  .sun-detail-image {
+    width: 100%;
+    height: clamp(360px, 105vw, 470px);
+    min-height: 0
+  }
+
+  .sun-detail-buy {
+    padding: 22px 18px 28px
+  }
+
+  .sun-detail-buy h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.02
+  }
+
+  .sun-detail-description {
+    font-size: 14px;
+    line-height: 1.55
+  }
+
+  .sun-detail-info {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 46px;
+    padding-inline: 18px
+  }
+
+  .sun-detail-info-heading h2 {
+    font-size: clamp(28px, 8vw, 36px)
+  }
+
+  .sun-info-accordion>button {
+    min-height: 60px;
+    padding-block: 12px
+  }
+
+  .sun-info-accordion>button span {
+    font-size: clamp(16px, 4.5vw, 20px)
+  }
+
+  .sun-detail-story {
+    min-height: 420px;
+    padding: 50px 20px
+  }
+
+  .sun-detail-story h2 {
+    font-size: clamp(30px, 9vw, 40px)
+  }
+
+  .sun-related {
+    margin: 52px auto;
+    padding: 0 18px calc(70px + env(safe-area-inset-bottom))
+  }
+
+  .sun-related-head h2 {
+    font-size: clamp(26px, 8vw, 34px)
+  }
+
+  .sun-related-rail {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: 12px
+  }
+
+  .sun-related-head button {
+    width: 44px;
+    height: 44px
+  }
+
+  .eyewear-detail-panel h1 {
+    font-size: clamp(28px, 8vw, 36px)
+  }
+
+  .eyewear-detail-accordions {
+    margin-top: 28px
+  }
+
+  .eyewear-info-accordion>button {
+    min-height: 66px;
+    gap: 12px
+  }
+
+  .eyewear-info-accordion>button span {
+    font-size: clamp(19px, 5.5vw, 24px)
+  }
+
+  .eyewear-info-content {
+    font-size: 14px;
+    line-height: 1.6
+  }
+
+  .eyewear-info-content form input {
+    min-width: 0;
+    font-size: 16px
+  }
+
+  .eyewear-collection-banner {
+    min-height: 380px;
+    margin-top: 50px
+  }
+
+  .eyewear-collection-copy h2 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.05
+  }
+
+  .eyewear-collection-copy>span {
+    font-size: 14px
+  }
+
+  .eyewear-similar-heading h2 {
+    font-size: clamp(22px, 6.5vw, 28px)
+  }
+
+  .sun-panel-select,
+  .sun-info-content input,
+  .eyewear-filter-scroll input:not([type="range"]) {
+    font-size: 16px
+  }
+
+  .sun-color-filter-list button,
+  .sun-price-filter-list button {
+    min-height: 44px
+  }
+
+  .mobile-action-panel>header>button {
+    width: 48px;
+    height: 48px
+  }
+
+  .mobile-action-panel>header h2 {
+    font-size: clamp(22px, 6.5vw, 30px)
+  }
+}
+
+@media(max-width:380px) {
+
+  .eyewear-grid,
+  .sun-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 8px
+  }
+
+  .eyewear-product-info,
+  .sun-product-info {
+    min-height: 160px
+  }
+
+  .eyewear-product-actions {
+    gap: 4px
+  }
+
+  .eyewear-product-add,
+  .sun-product-add {
+    padding-inline: 4px;
+    font-size: 10px
+  }
+
+  .mobile-tab-bar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    right: 9px;
+    left: 9px
+  }
+
+  .mobile-tab-bar>a,
+  .mobile-tab-bar>button {
+    font-size: 9px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .eyewear-product-photo img,
+  .sun-product-image img,
+  .eyewear-modal,
+  .eyewear-filter-drawer,
+  .sun-filter-panel {
+    animation: none;
+    transition: none
+  }
+}
+
+.eyewear-photo-open {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer
+}
+
+.eyewear-product-badge {
+  z-index: 2
+}
+
+.eyewear-favorite,
+.eyewear-quick-view {
+  z-index: 3
+}
+
+.eyewear-product-title-row h2 a {
+  color: inherit
+}
+
+.eyewear-product-actions {
+  display: contents
+}
+
+.eyewear-product-add {
+  display: none;
+  min-width: 104px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #bd1b27;
+  background: transparent;
+  color: #9f1b26;
+  font: 700 10px Arial, sans-serif;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s
+}
+
+.eyewear-product-add:hover {
+  background: #bd1b27;
+  color: #fff
+}
+
+.eyewear-product-add:active,
+.sun-product-add:active {
+  transform: scale(.98)
+}
+
+.sun-product-add {
+  display: none;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #bd1b27;
+  background: transparent;
+  color: #9f1b26;
+  font: 700 10px Arial, sans-serif;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s
+}
+
+.sun-product-add:hover {
+  background: #bd1b27;
+  color: #fff
+}
+
+@media(max-width:767px) {
+  .site-header {
+    z-index: 300
+  }
+
+  .mobile-tab-bar {
+    z-index: 310
+  }
+
+  .mobile-drawer-layer {
+    z-index: 400
+  }
+
+  .mobile-action-layer {
+    z-index: 600
+  }
+
+  .eyewear-filter-backdrop,
+  .eyewear-modal-backdrop,
+  .sun-filter-layer {
+    z-index: 500
+  }
+
+  .eyewear-filter-header {
+    min-height: 96px;
+    padding-top: calc(env(safe-area-inset-top) + 12px)
+  }
+
+  .eyewear-filter-header>button {
+    width: 48px;
+    height: 48px
+  }
+
+  .eyewear-modal-close {
+    width: 48px;
+    height: 48px
+  }
+
+  .sun-filter-close {
+    width: 48px;
+    height: 48px
+  }
+
+  .eyewear-quick-view {
+    z-index: 4
+  }
+
+  .eyewear-product-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px
+  }
+
+  .eyewear-product-add,
+  .sun-product-add {
+    display: block;
+    min-height: 44px;
+    width: 100%
+  }
+
+  .eyewear-product-open {
+    justify-content: space-between;
+    padding-inline: 2px
+  }
+
+  .sun-product-save {
+    width: 44px;
+    height: 44px
+  }
+
+  .eyewear-favorite,
+  .sun-product-save,
+  .eyewear-product-add,
+  .sun-product-add,
+  .eyewear-filter-trigger,
+  .sun-filter-toggle {
+    -webkit-tap-highlight-color: transparent
+  }
+
+  .eyewear-favorite:active,
+  .sun-product-save:active,
+  .eyewear-product-add:active,
+  .sun-product-add:active,
+  .mobile-tab-bar>a:active,
+  .mobile-tab-bar>button:active {
+    transform: scale(.97)
+  }
+
+  .mobile-more-links>button {
+    min-height: 52px
+  }
+}
+
+/* Keep the eyewear product content clear of the fixed header on smaller screens. */
+@media(max-width:1024px) {
+  .eyewear-detail-page {
+    padding-top: max(104px, calc(82px + env(safe-area-inset-top)))
+  }
+}
+
+/* Product detail galleries use one feature image with a compact thumbnail rail. */
+.eyewear-gallery-thumbnails,
+.sun-gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 0 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9b0a7 transparent
+}
+
+.eyewear-gallery-thumb,
+.sun-gallery-thumb {
+  position: relative;
+  display: block;
+  width: clamp(64px, 8vw, 104px);
+  height: clamp(64px, 8vw, 104px);
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #e4dfd9;
+  background: #f4f2ef;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, opacity .2s
+}
+
+.eyewear-gallery-thumb img,
+.sun-gallery-thumb img { object-fit: cover }
+.eyewear-gallery-thumb.active,
+.sun-gallery-thumb.active { border: 2px solid #171717 }
+.eyewear-gallery-thumb:active,
+.sun-gallery-thumb:active { transform: scale(.96) }
+
+@media(max-width:767px) {
+  .eyewear-gallery-thumbnails,
+  .sun-gallery-thumbnails { gap: 8px; padding-bottom: 4px }
+  .eyewear-gallery-thumb,
+  .sun-gallery-thumb { width: 64px; height: 64px; min-width: 44px; min-height: 44px }
+  .eyewear-detail-main-photo { width: 100% }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .eyewear-gallery-thumb,
+  .sun-gallery-thumb { transition: none }
 }

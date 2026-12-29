@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { eyewearProducts } from "../eyewear/products";
 import { sunglassesProducts, sunglassesImage } from "../sunglasses/products";
 
-const navigation = ["Eyeglasses", "Sunglasses", "Contact Lenses"];
+const navigation = ["Eyeglasses", "Sunglasses"];
 const menuSections = ["Match my face", "Buying for", "By shape", "By brand", "Special powers"];
 const sunglassAudience = ["Men", "Women", "Kids"];
 const sunglassPortraitSets = {
@@ -22,9 +22,8 @@ const menuCards = [
 ];
 const allProducts = [...eyewearProducts, ...sunglassesProducts];
 const mobileCategories = [
-  { title: "Eyeglasses", href: "/eyewearglass", items: [...menuSections.map((label) => ({ label, href: "/eyewearglass#collections" })), ...["Round", "Square", "Rectangle", "Aviator", "Cat eye"].map((label) => ({ label, href: "/eyewearglass#collections", shape: true }))] },
+  { title: "Eyewear", href: "/eyewearglass", items: [...menuSections.map((label) => ({ label, href: "/eyewearglass#collections" })), ...["Round", "Square", "Rectangle", "Aviator", "Cat eye"].map((label) => ({ label, href: "/eyewearglass#collections", shape: true }))] },
   { title: "Sunglasses", href: "/sunglasses", items: [...sunglassAudience.map((label) => ({ label, href: "/sunglasses" })), ...["Round", "Square", "Rectangle", "Aviator", "Cat eye", "Geometric"].map((label) => ({ label, href: "/sunglasses", shape: true }))] },
-  { title: "Contact lenses", href: "/home#collections", items: [] },
 ];
 const productHref = (product) => product.category === "Eyeglasses" ? `/eyewearglass/${product.id}` : `/sunglasses/${product.id}`;
 const productImage = (product, width = 180) => product.category === "Eyeglasses"
@@ -144,19 +143,31 @@ export default function Header() {
 
   useEffect(() => {
     if (!mobileOpen && !mobilePanel) return;
+    const previousRootOverflow = document.documentElement.style.overflow;
     const previousOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = previousOverflow; };
+    return () => {
+      document.documentElement.style.overflow = previousRootOverflow;
+      document.body.style.overflow = previousOverflow;
+    };
   }, [mobileOpen, mobilePanel]);
 
   useEffect(() => {
-    setActiveMobileTab(pathname === "/home" || pathname === "/" ? "home" : "");
+    setActiveMobileTab(pathname === "/home" || pathname === "/" ? "home" : pathname.startsWith("/eyewear") || pathname.startsWith("/sunglasses") ? "shop" : "");
   }, [pathname]);
 
   const closeMobileDrawer = () => {
     setMobileOpen(false);
     setMobileExpanded(null);
-    if (activeMobileTab === "shop") setActiveMobileTab("");
+    if (activeMobileTab === "shop") setActiveMobileTab(pathname.startsWith("/eyewear") || pathname.startsWith("/sunglasses") ? "shop" : "");
+  };
+  const toggleMobileDrawer = () => {
+    const nextOpen = !mobileOpen;
+    setMobileOpen(nextOpen);
+    setMobilePanel(null);
+    setMobileExpanded(null);
+    setActiveMobileTab(nextOpen ? "shop" : pathname.startsWith("/eyewear") || pathname.startsWith("/sunglasses") ? "shop" : "");
   };
   const openMobilePanel = (panel) => {
     setMobileOpen(false);
@@ -199,7 +210,7 @@ export default function Header() {
       <a className="brand image-brand" href="/" aria-label="Gopi Opticals home" onClick={closeMobileDrawer}>
         <Image src="/images/gopi_logo.jpg" alt="Gopi Opticals" width={170} height={52} priority />
       </a>
-      <button className={`mobile-menu-toggle${mobileOpen ? " is-open" : ""}`} type="button" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation-drawer" onClick={() => { setMobileOpen((open) => !open); setMobilePanel(null); setActiveMobileTab((current) => current === "shop" ? "" : "shop"); }}><span /><span /><span /></button>
+      <button className={`mobile-menu-toggle${mobileOpen ? " is-open" : ""}`} type="button" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation-drawer" onClick={toggleMobileDrawer}><span /><span /><span /></button>
       <nav className="main-nav" aria-label="Main navigation">
         {navigation.map((item) => <div className={`nav-menu${openMenu === item ? " is-open" : ""}`} key={item} onMouseEnter={() => (item === "Eyeglasses" || item === "Sunglasses") && setOpenMenu(item)} onMouseLeave={() => (item === "Eyeglasses" || item === "Sunglasses") && setOpenMenu(null)}>
           {item === "Eyeglasses" ? <a className="nav-menu-trigger" href="/eyewearglass" aria-expanded={openMenu === item} aria-controls="nav-mega-menu" onFocus={() => setOpenMenu(item)}>{item}<span className="nav-chevron" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v7M2.7 5.8 6 9.1l3.3-3.3" /></svg></span></a> : item === "Sunglasses" ? <a className="nav-menu-trigger" href="/sunglasses" aria-expanded={openMenu === item} aria-controls="sunglasses-mega-menu" onFocus={() => setOpenMenu(item)} onClick={() => setOpenMenu(null)}>{item}<span className="nav-chevron" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v7M2.7 5.8 6 9.1l3.3-3.3" /></svg></span></a> : <button className="nav-menu-trigger" type="button" onClick={() => { setOpenMenu(null); window.location.hash = "collections"; }}>{item}</button>}
@@ -236,12 +247,12 @@ export default function Header() {
       <button className="mobile-drawer-backdrop" type="button" aria-label="Close navigation menu" onClick={closeMobileDrawer} />
       <nav className="mobile-drawer" id="mobile-navigation-drawer" aria-label="Shop categories" data-lenis-prevent>
         <div className="mobile-sheet-grip" aria-hidden="true"><span /></div>
-        <div className="mobile-drawer-heading"><div><span>DISCOVER GOPI</span><small>Frames for every side of you.</small></div><div className="mobile-sheet-actions"><button type="button" aria-label="Search frames" onClick={() => openMobilePanel("search")}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg></button><button type="button" aria-label="Account" onClick={() => openMobilePanel("account")}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.6-4 3-6 7.5-6s6.9 2 7.5 6" /></svg></button><button type="button" aria-label="Close navigation menu" onClick={closeMobileDrawer}>×</button></div></div>
-        <div className="mobile-shop-cards">{menuCards.map((card) => <Link className="mobile-shop-card" href={card.href} key={card.title} onClick={closeMobileDrawer}><span className="mobile-shop-card-image"><Image src={card.mobileImage} alt={`${card.title} wearing Gopi Optical frames`} fill sizes="(max-width: 500px) 29vw, 120px" /></span><strong>{card.title}</strong></Link>)}</div>
+        <div className="mobile-drawer-heading"><div><span>SHOP GOPI</span><small>Choose a collection.</small></div><button type="button" aria-label="Close navigation menu" onClick={closeMobileDrawer}>×</button></div>
         <div className="mobile-drawer-categories">{mobileCategories.map((category) => <section className={`mobile-drawer-category${mobileExpanded === category.title ? " expanded" : ""}`} key={category.title}><div className="mobile-category-row"><Link href={category.href} onClick={closeMobileDrawer}>{category.title}</Link>{category.items.length > 0 ? <button type="button" aria-label={`${mobileExpanded === category.title ? "Hide" : "Show"} ${category.title} subcategories`} aria-expanded={mobileExpanded === category.title} onClick={() => setMobileExpanded((open) => open === category.title ? null : category.title)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button> : <Link className="mobile-category-arrow" href={category.href} aria-label={`Browse ${category.title}`} onClick={closeMobileDrawer}>›</Link>}</div>{mobileExpanded === category.title && <div className="mobile-category-submenu">{category.items.map((item, index) => <Link className={item.shape ? "shape-link" : ""} key={`${item.label}-${index}`} href={item.href} onClick={closeMobileDrawer}>{item.label}<span aria-hidden="true">↗</span></Link>)}</div>}</section>)}</div>
       </nav>
     </div>}
-    {mobilePanel && <div className="mobile-action-layer"><button className="mobile-action-backdrop" type="button" aria-label="Close panel" onClick={closeMobilePanel} /><section className="mobile-action-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-action-title" data-lenis-prevent><header><div><p>GOPI OPTICALS</p><h2 id="mobile-action-title">{mobilePanel === "search" ? "Find your frame." : mobilePanel === "wishlist" ? "Saved for later." : mobilePanel === "cart" ? "Your sun kit." : "Your account."}</h2></div><button type="button" aria-label="Close panel" onClick={closeMobilePanel}>×</button></header>
+    {mobilePanel && <div className="mobile-action-layer"><button className="mobile-action-backdrop" type="button" aria-label="Close panel" onClick={closeMobilePanel} /><section className="mobile-action-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-action-title" data-lenis-prevent><header><div><p>GOPI OPTICALS</p><h2 id="mobile-action-title">{mobilePanel === "search" ? "Find your frame." : mobilePanel === "wishlist" ? "Saved for later." : mobilePanel === "cart" ? "Your sun kit." : mobilePanel === "more" ? "More to explore." : "Your account."}</h2></div><button type="button" aria-label="Close panel" onClick={closeMobilePanel}>×</button></header>
+      {mobilePanel === "more" && <div className="mobile-action-content"><div className="mobile-more-links"><button type="button" onClick={() => setMobilePanel("search")}><span><small>01</small>Search frames</span><b>⌕</b></button><button type="button" onClick={() => setMobilePanel("account")}><span><small>02</small>Your account</span><b>↗</b></button><button type="button" onClick={goToTryOn}><span><small>03</small>Virtual try on</span><b>↗</b></button></div></div>}
       {mobilePanel === "search" && <div className="mobile-action-content"><label className="mobile-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5" /></svg><input value={mobileSearch} onChange={(event) => setMobileSearch(event.target.value)} autoFocus placeholder="Try round, black, Coastline..." aria-label="Search frames" /><button type="button" aria-label="Clear search" onClick={() => setMobileSearch("")}>×</button></label>{mobileSearch.trim() ? <div className="mobile-action-results">{searchResults.length ? searchResults.map((product) => <Link href={productHref(product)} className="mobile-action-product" key={product.id} onClick={closeMobilePanel}><Image src={productImage(product)} alt="" width={56} height={56} /><span><small>{product.category || "Sunglasses"} / {product.shape}</small><strong>{product.name}</strong></span><b>{formatPrice(product.price)}</b></Link>) : <p className="mobile-action-empty">No frames match that search. Try a shape or color.</p>}</div> : <div className="mobile-search-suggestions"><span>POPULAR RIGHT NOW</span><button type="button" onClick={() => setMobileSearch("Round")}>Round</button><button type="button" onClick={() => setMobileSearch("Black")}>Black</button><button type="button" onClick={() => setMobileSearch("Cat eye")}>Cat eye</button></div>}</div>}
       {mobilePanel === "account" && <div className="mobile-action-content"><div className="mobile-account-welcome"><span>GUEST SHOPPER</span><h3>Welcome to Gopi.</h3><p>Browse your saved frames and demo bag, or keep exploring the collection.</p></div><div className="mobile-account-links"><button type="button" onClick={() => { setMobilePanel("wishlist"); setActiveMobileTab("wishlist"); }}>Open wishlist <span>{savedProducts.length}</span></button><button type="button" onClick={() => { setMobilePanel("cart"); setActiveMobileTab("cart"); }}>View your bag <span>{cartCount}</span></button><Link href="/eyewearglass" onClick={closeMobilePanel}>Explore eyewear <b>↗</b></Link><Link href="/sunglasses" onClick={closeMobilePanel}>Explore sunglasses <b>↗</b></Link></div></div>}
       {mobilePanel === "wishlist" && <div className="mobile-action-content">{savedProducts.length ? <div className="mobile-action-results">{savedProducts.map((product) => <div className="mobile-action-product" key={product.id}><Link href={productHref(product)} onClick={closeMobilePanel}><Image src={productImage(product)} alt="" width={56} height={56} /><span><small>{product.category || "Sunglasses"} / {product.shape}</small><strong>{product.name}</strong></span><b>{formatPrice(product.price)}</b></Link><button type="button" aria-label={`Remove ${product.name} from wishlist`} onClick={() => removeFromWishlist(product.id)}>×</button></div>)}</div> : <div className="mobile-action-empty"><span className="mobile-empty-heart">♡</span><h3>No saved frames yet</h3><p>Tap the heart on a frame to keep it here.</p><Link href="/eyewearglass" onClick={closeMobilePanel}>Find a frame <b>↗</b></Link></div>}</div>}
@@ -249,10 +260,10 @@ export default function Header() {
     </section></div>}
     <nav className="mobile-tab-bar" aria-label="Quick actions">
       <Link href="/home" className={activeMobileTab === "home" ? "active" : ""} aria-current={activeMobileTab === "home" ? "page" : undefined} onClick={() => { setMobileOpen(false); setMobilePanel(null); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></svg><span>Home</span></Link>
-      <button type="button" className={activeMobileTab === "shop" ? "active" : ""} aria-expanded={mobileOpen} aria-controls="mobile-navigation-drawer" onClick={() => { setMobilePanel(null); setMobileOpen((open) => !open); setActiveMobileTab((current) => current === "shop" ? "" : "shop"); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.5h3l1.2 5a3 3 0 0 0 2.9 2.3h2.1v-6.2H8.4a2.5 2.5 0 0 0-2.3 1.5M22 10.5h-3l-1.2 5a3 3 0 0 1-2.9 2.3h-2.1v-6.2h2.8a2.5 2.5 0 0 1 2.3 1.5M11.2 11.6h1.6" /></svg><span>Shop</span></button>
-      <button type="button" className={`mobile-tryon-tab${activeMobileTab === "tryon" ? " active" : ""}`} onClick={goToTryOn} aria-label="Open virtual try on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3M9 10h.01M15 10h.01M9 15c1.7 1.4 4.3 1.4 6 0" /></svg></i><span>Try on</span></button>
+      <button type="button" className={activeMobileTab === "shop" ? "active" : ""} aria-expanded={mobileOpen} aria-controls="mobile-navigation-drawer" onClick={toggleMobileDrawer}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.5h3l1.2 5a3 3 0 0 0 2.9 2.3h2.1v-6.2H8.4a2.5 2.5 0 0 0-2.3 1.5M22 10.5h-3l-1.2 5a3 3 0 0 1-2.9 2.3h-2.1v-6.2h2.8a2.5 2.5 0 0 1 2.3 1.5M11.2 11.6h1.6" /></svg><span>Shop</span></button>
       <button type="button" className={`mobile-wishlist-tab${wishlistFilled ? " wishlist-filled" : ""}${activeMobileTab === "wishlist" ? " active" : ""}`} aria-expanded={mobilePanel === "wishlist"} onClick={() => openMobilePanel("wishlist")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.4 4.4 0 0 1 8.5-1.5 4.4 4.4 0 0 1 8.5 1.5Z" /></svg><span>Wishlist</span>{wishlistIds.length > 0 && <b className="mobile-wishlist-count">{wishlistIds.length}</b>}</button>
       <button type="button" className={`mobile-cart-tab${cartCount ? " cart-has-items" : ""}${activeMobileTab === "cart" ? " active" : ""}`} aria-expanded={mobilePanel === "cart"} onClick={() => openMobilePanel("cart")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1" /></svg>{cartCount > 0 && <b className="mobile-cart-count">{cartCount}</b>}<span>Cart</span></button>
+      <button type="button" className={activeMobileTab === "more" ? "active" : ""} aria-expanded={mobilePanel === "more"} onClick={() => openMobilePanel("more")}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button>
     </nav>
     </>
   );

@@ -17,6 +17,7 @@ export default function SunglassesProductDetail({ product }) {
   const [added, setAdded] = useState(false);
   const [selectedLens, setSelectedLens] = useState("Polarized");
   const [openSection, setOpenSection] = useState("Frame details");
+  const [activeImage, setActiveImage] = useState(0);
   const [pincode, setPincode] = useState("");
   const [deliveryMessage, setDeliveryMessage] = useState("");
   const rail = useRef(null);
@@ -29,6 +30,7 @@ export default function SunglassesProductDetail({ product }) {
   }, [product]);
 
   useEffect(() => {
+    setActiveImage(0);
     try {
       const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
       setSaved(Array.isArray(stored) && stored.includes(product.id));
@@ -85,7 +87,7 @@ export default function SunglassesProductDetail({ product }) {
     <main className="sun-detail-page">
       <div className="sun-detail-topline"><Link href="/sunglasses">← SUNGLASSES / ALL FRAMES</Link><span>{product.id} · {product.badge}</span></div>
       <section className="sun-detail-hero">
-        <div className="sun-detail-gallery" aria-label={`${product.name} sunglasses gallery`}>{galleryImages.map((imageProduct, index) => <figure className="sun-detail-image" key={imageProduct.id}><Image src={sunglassesImage(imageProduct, 1600)} alt={`${imageProduct.name} sunglasses, look ${index + 1}`} fill priority={index === 0} sizes="(max-width: 760px) 100vw, 62vw" /><span className="sun-image-caption">SUN STUDY / LOOK 0{index + 1}</span><span className="sun-image-orbit" aria-hidden="true">☼</span><span className="sun-image-index">0{index + 1} / 0{galleryImages.length}</span></figure>)}</div>
+        <div className="sun-detail-gallery" aria-label={`${product.name} sunglasses gallery`}><figure className="sun-detail-image"><Image src={sunglassesImage(galleryImages[activeImage], 1600)} alt={`${galleryImages[activeImage].name} sunglasses`} fill priority sizes="(max-width: 760px) 100vw, 62vw" /><span className="sun-image-caption">SUN STUDY / LOOK 0{activeImage + 1}</span><span className="sun-image-orbit" aria-hidden="true">☼</span><span className="sun-image-index">0{activeImage + 1} / 0{galleryImages.length}</span></figure><div className="sun-gallery-thumbnails" role="group" aria-label="Choose sunglasses image">{galleryImages.map((imageProduct, index) => <button className={`sun-gallery-thumb${activeImage === index ? " active" : ""}`} type="button" key={imageProduct.id} aria-label={`Show sunglasses image ${index + 1}`} aria-pressed={activeImage === index} onClick={() => setActiveImage(index)}><Image src={sunglassesImage(imageProduct, 320)} alt="" fill sizes="(max-width: 760px) 20vw, 100px" /></button>)}</div></div>
         <aside className="sun-detail-buy sun-detail-sticky">
           <p className="sun-eyebrow">{product.audience} / {product.shape}</p>
           <h1>{product.name}<em>Made for the bright side.</em></h1>
