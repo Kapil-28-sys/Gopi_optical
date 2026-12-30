@@ -24206,3 +24206,61 @@ textarea {
   .eyewear-detail-price del{font-size:14px}
   .eyewear-detail-actions{grid-template-columns:minmax(0,1fr) 48px;gap:9px}
 }
+/* Mobile account polish */
+@media(max-width:700px){
+  .account-page-signed-in{padding-top:94px;background:#f1eee8}
+  .account-page-signed-in .account-side-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 16px 15px;border-radius:0 0 20px 20px;box-shadow:0 10px 26px #27141612}
+  .account-page-signed-in .account-side-brand{margin-bottom:13px;font-size:25px}
+  .account-page-signed-in .account-side-nav>p{align-self:end;justify-self:end;margin:0 4px 15px;color:#d3b691;font-size:8px;letter-spacing:1.25px}
+  .account-page-signed-in .account-side-nav>a:not(.account-side-brand){min-width:0;min-height:40px;display:flex;align-items:center;justify-content:space-between;margin:3px 0;padding:9px 11px;border:1px solid #ffffff16;border-radius:9px;font:12px Arial,sans-serif}
+  .account-page-signed-in .account-side-nav>a.current{border-color:#e3bd7c;background:#e3bd7c;color:#35191a}
+  .account-page-signed-in .account-side-bottom{gap:10px 16px;margin-top:12px;padding:12px 4px 0}
+  .account-page-signed-in .account-side-bottom>a{font-size:10px}
+  .account-page-signed-in .account-side-bottom .account-signout{margin-left:auto;font-size:10px}
+  .account-page-signed-in .account-dashboard-main{padding:17px 14px 86px}
+  .account-page-signed-in .account-overview-bar{align-items:center;margin-bottom:16px;padding:0 2px 13px}
+  .account-page-signed-in .account-overview-bar>div>span{font-size:8px;letter-spacing:1.2px}
+  .account-page-signed-in .account-overview-bar>div h2{margin-top:5px;font-size:clamp(20px,5.5vw,25px)}
+  .account-page-signed-in .account-overview-bar>a{padding:9px 11px;border-color:#d9cabc;background:#faf8f4;font-size:10px}
+  .account-page-signed-in .account-welcome{grid-template-columns:66px minmax(0,1fr);gap:12px;min-height:0;padding:18px;border-radius:20px;background:linear-gradient(135deg,#3d191d,#542329)}
+  .account-page-signed-in .account-welcome-photo{width:64px;height:64px}
+  .account-page-signed-in .account-welcome>div:nth-child(2)>span{font-size:7px;letter-spacing:1px}
+  .account-page-signed-in .account-welcome h1{margin:7px 0 3px;font-size:clamp(30px,8vw,37px)}
+  .account-page-signed-in .account-welcome p{margin-top:6px;font-size:11px;line-height:1.4}
+  .account-page-signed-in .account-welcome>a{min-height:42px;align-items:center;justify-content:space-between;margin-top:3px;padding:11px 14px;font-size:12px}
+  .account-page-signed-in .account-order-panel,.account-page-signed-in .account-section,.account-page-signed-in .account-saved-section{margin-top:14px;padding:17px;border:1px solid #eee9e1;border-radius:18px;background:#fff;box-shadow:0 7px 22px #27141609}
+  .account-page-signed-in .account-order-panel>h2,.account-page-signed-in .account-section-heading h2{font-size:25px}
+  .account-page-signed-in .account-order-product{margin-top:14px;padding:14px 0;grid-template-columns:40px minmax(0,1fr);gap:10px}
+  .account-page-signed-in .account-order-glasses{font-size:34px;letter-spacing:-10px}
+  .account-page-signed-in .account-order-product>div strong{font-size:15px}
+  .account-page-signed-in .account-order-product small{font-size:10px;line-height:1.4}
+  .account-page-signed-in .account-order-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:15px}
+  .account-page-signed-in .account-order-steps span{padding-top:7px;font-size:11px}
+  .account-page-signed-in .account-demo-order-note{font-size:9px;line-height:1.5}
+  .account-page-signed-in .account-dashboard-grid{gap:0}
+  .account-page-signed-in .account-dashboard-grid .account-section{min-height:0}
+  .account-page-signed-in .account-profile-row{grid-template-columns:76px minmax(0,1fr);gap:10px;padding:10px 0}
+  .account-page-signed-in .account-profile-row strong{font-size:11px;line-height:1.5}
+  .account-page-signed-in .account-edit-details{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;margin-top:10px;padding:0 12px;border:1px solid #e4d8ca;border-radius:6px;background:#f7f3ed;text-decoration:none;font-size:12px}
+  .account-page-signed-in .account-home-trial>p{font-size:12px}
+  .account-page-signed-in .account-home-trial>div{display:grid;gap:0}
+  .account-page-signed-in .account-home-trial a{padding:12px 0;border-top:1px solid #e6e0d7;font-size:12px}
+  .account-page-signed-in .account-saved-section>.account-section-heading{align-items:center}
+  .account-page-signed-in .account-saved-section>.account-section-heading p{font-size:10px}
+  .account-page-signed-in .account-saved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .account-page-signed-in .account-saved-link>span{aspect-ratio:1/1;border-radius:14px}
+  .account-page-signed-in .account-saved-item strong{font-size:13px;line-height:1.3}
+  .account-page-signed-in .account-saved-item small{font-size:9px}
+  .account-page-signed-in .account-saved-item>button{min-height:32px;font-size:10px}
+}
+@media(max-width:380px){
+  .account-page-signed-in .account-side-nav{padding-right:12px;padding-left:12px}
+  .account-page-signed-in .account-side-nav>a:not(.account-side-brand){font-size:11px}
+  .account-page-signed-in .account-dashboard-main{padding-right:11px;padding-left:11px}
+  .account-page-signed-in .account-welcome{grid-template-columns:54px minmax(0,1fr);gap:9px;padding:14px}
+  .account-page-signed-in .account-welcome-photo{width:52px;height:52px}
+  .account-page-signed-in .account-welcome h1{font-size:30px}
+  .account-page-signed-in .account-order-panel,.account-page-signed-in .account-section,.account-page-signed-in .account-saved-section{padding:14px}
+  .account-page-signed-in .account-saved-grid{gap:9px}
+}
+@media(max-width:340px){.account-page-signed-in .account-saved-grid{grid-template-columns:1fr}.account-page-signed-in .account-overview-bar>a{padding:8px;font-size:9px}}
