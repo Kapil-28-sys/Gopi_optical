@@ -210,7 +210,8 @@ export default function Header() {
     <>
     <header ref={headerRef} className={`site-header${scrolled || pathname === "/checkout" || pathname === "/cart" ? " is-scrolled" : ""}`}>
       <Link className="brand image-brand" href="/" aria-label="Gopi Opticals home" onClick={closeMobileDrawer}>
-        <Image src="/images/gopi_logo.jpg" alt="Gopi Opticals" width={170} height={52} priority />
+        <Image className="brand-logo-light" src="/images/gopi_logo.png" alt="Gopi Opticals" width={537} height={292} priority />
+        <Image className="brand-logo-dark" src="/images/gopi_logo.jpeg" alt="" width={225} height={225} priority />
       </Link>
       <button className={`mobile-menu-toggle${mobileOpen ? " is-open" : ""}`} type="button" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation-drawer" onClick={toggleMobileDrawer}><span /><span /><span /></button>
       <nav className="main-nav" aria-label="Main navigation">

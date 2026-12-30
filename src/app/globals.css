@@ -24308,3 +24308,13 @@ textarea {
 .account-page-signed-in .account-side-links>a.current{background:#e3bd7c;color:#35191a}
 .account-page-signed-in .account-side-links>a span{float:right;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#ffffff25;font:9px Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){.account-page-signed-in .account-side-links>a{transition:none}}
+/* Use the transparent light logo over hero imagery and the dark logo on the solid header. */
+.site-header>.image-brand{position:relative;flex:0 0 clamp(150px,13vw,180px);width:clamp(150px,13vw,180px);height:60px;line-height:0}
+.site-header>.image-brand img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.site-header>.image-brand .brand-logo-light{display:block}
+.site-header>.image-brand .brand-logo-dark{display:none}
+.site-header.is-scrolled>.image-brand .brand-logo-light{display:none}
+.site-header.is-scrolled>.image-brand .brand-logo-dark{display:block}
+@media(max-width:760px){
+  .site-header>.image-brand{flex-basis:128px;width:128px;height:48px}
+}
