@@ -24180,3 +24180,29 @@ textarea {
 @media(max-width:700px){.account-page-signed-in{padding-top:96px}.account-page-signed-in .account-card{min-height:0}.account-page-signed-in .account-welcome h1{font-size:clamp(30px,9vw,38px);letter-spacing:-1px}.account-page-signed-in .account-order-panel,.account-page-signed-in .account-section,.account-page-signed-in .account-saved-section{padding:18px;border-radius:18px}.account-page-signed-in .account-order-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.account-page-signed-in .account-order-product{grid-template-columns:42px minmax(0,1fr);gap:10px}.account-page-signed-in .account-order-product>div{min-width:0}.account-page-signed-in .account-order-product small{overflow-wrap:anywhere}.account-page-signed-in .account-order-product>b{grid-column:2}.account-page-signed-in .account-saved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.account-page-signed-in .account-overview-bar>div{min-width:0}.account-page-signed-in .account-overview-bar>div h2{font-size:clamp(19px,5vw,24px)}.account-page-signed-in .account-overview-bar>a{white-space:nowrap}}
 @media(max-width:420px){.account-page-signed-in .account-dashboard-main{padding-right:12px;padding-left:12px}.account-page-signed-in .account-side-nav{padding-right:12px;padding-left:12px}.account-page-signed-in .account-side-nav>a:not(.account-side-brand){padding:9px;font-size:11px}.account-page-signed-in .account-side-bottom{gap:10px;padding-right:4px;padding-left:4px}.account-page-signed-in .account-side-bottom>a,.account-page-signed-in .account-side-bottom button{font-size:10px}.account-page-signed-in .account-welcome{grid-template-columns:58px minmax(0,1fr);gap:10px;padding:15px}.account-page-signed-in .account-welcome-photo{width:56px;height:56px}.account-page-signed-in .account-welcome>div:nth-child(2)>span{font-size:6px;letter-spacing:1px}.account-page-signed-in .account-welcome p{font-size:10px}.account-page-signed-in .account-welcome>a{justify-self:stretch;justify-content:space-between}.account-page-signed-in .account-order-panel,.account-page-signed-in .account-section,.account-page-signed-in .account-saved-section{padding:15px}.account-page-signed-in .account-saved-grid{gap:10px}.account-page-signed-in .account-saved-item strong{font-size:12px}.account-page-signed-in .account-saved-item small{font-size:9px}.account-page-signed-in .account-profile-row strong{font-size:11px}}
 @media(max-width:350px){.account-page-signed-in .account-overview-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.account-page-signed-in .account-overview-bar>div h2{font-size:18px}.account-page-signed-in .account-overview-bar>a{padding:8px;font-size:9px}.account-page-signed-in .account-saved-grid{grid-template-columns:1fr}.account-page-signed-in .account-order-steps span{font-size:11px}}
+/* Keep eyewear product sections inside the mobile viewport while preserving swipe rails. */
+@media(max-width:760px){
+  .eyewear-detail-page{box-sizing:border-box;width:100%;max-width:100%;overflow-x:clip;padding-right:18px;padding-left:18px}
+  .eyewear-detail-page>*{box-sizing:border-box;min-width:0;max-width:100%}
+  .eyewear-detail-breadcrumb{width:100%;min-width:0;overflow:hidden}
+  .eyewear-detail-layout{display:grid;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
+  .eyewear-detail-visual,.eyewear-detail-panel,.eyewear-sticky-panel{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+  .eyewear-detail-main-photo{width:100%;height:min(105vw,520px);min-height:0;max-height:none}
+  .eyewear-gallery-thumbnails,.eyewear-color-swatches,.eyewear-similar-rail{box-sizing:border-box;width:100%;min-width:0;max-width:100%;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .eyewear-gallery-thumbnails::-webkit-scrollbar,.eyewear-color-swatches::-webkit-scrollbar,.eyewear-similar-rail::-webkit-scrollbar{display:none}
+  .eyewear-detail-accordions,.eyewear-similar-section{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-right:0;margin-left:0}
+  .eyewear-collection-banner{box-sizing:border-box;width:calc(100% + 36px);max-width:none;margin-right:-18px;margin-left:-18px}
+  .eyewear-info-content,.eyewear-info-content form{box-sizing:border-box;max-width:100%;min-width:0}
+  .eyewear-info-content dl{grid-template-columns:minmax(0,1fr);column-gap:0}
+  .eyewear-info-content dl div{min-width:0;flex-wrap:wrap;gap:6px 14px}
+  .eyewear-info-content dd{max-width:65%;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .eyewear-detail-page{padding-right:14px;padding-left:14px}
+  .eyewear-collection-banner{width:calc(100% + 28px);margin-right:-14px;margin-left:-14px}
+  .eyewear-detail-main-photo{height:calc(100vw - 28px);min-height:260px}
+  .eyewear-detail-panel h1{font-size:clamp(28px,8vw,34px);overflow-wrap:anywhere}
+  .eyewear-detail-price{flex-wrap:wrap;gap:7px 10px;font-size:clamp(25px,7vw,32px)}
+  .eyewear-detail-price del{font-size:14px}
+  .eyewear-detail-actions{grid-template-columns:minmax(0,1fr) 48px;gap:9px}
+}
