@@ -24264,3 +24264,47 @@ textarea {
   .account-page-signed-in .account-saved-grid{gap:9px}
 }
 @media(max-width:340px){.account-page-signed-in .account-saved-grid{grid-template-columns:1fr}.account-page-signed-in .account-overview-bar>a{padding:8px;font-size:9px}}
+/* Restore the product's desktop image-by-image gallery; retain the mobile selector gallery. */
+.eyewear-detail-visual{position:relative;top:auto;align-self:start;min-width:0}
+.eyewear-desktop-image-scroll{display:grid;gap:12px;min-width:0}
+.eyewear-desktop-image{position:relative;width:100%;height:clamp(460px,68vh,780px);min-height:0;margin:0;overflow:hidden;background:#e8e4dd}
+.eyewear-desktop-image img{object-fit:cover}
+.eyewear-mobile-image-gallery{display:none}
+@media(max-width:760px){
+  .eyewear-detail-visual{position:static}
+  .eyewear-desktop-image-scroll{display:none}
+  .eyewear-mobile-image-gallery{display:grid;gap:10px;min-width:0}
+  .eyewear-detail-main-photo{height:min(105vw,520px);min-height:260px}
+}
+/* Compact account navigation on phones and remove the narrow left gutter. */
+@media(max-width:700px){
+  .account-page-signed-in{box-sizing:border-box;width:100%;max-width:100%;overflow-x:clip;padding:76px 0 0}
+  .account-page-signed-in .account-card,.account-page-signed-in .account-panel,.account-page-signed-in .account-dashboard{box-sizing:border-box;width:100%;max-width:100%;margin:0}
+  .account-page-signed-in .account-side-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;width:100%;padding:12px 15px 10px;border-radius:0 0 16px 16px}
+  .account-page-signed-in .account-side-brand{grid-column:1;align-self:center;margin:0;padding:0 3px;font-size:22px;line-height:1}
+  .account-page-signed-in .account-side-brand small{margin-top:3px;font-size:7px}
+  .account-page-signed-in .account-side-nav>p{grid-column:2;align-self:center;justify-self:end;margin:0 3px;color:#d3b691;font-size:8px}
+  .account-page-signed-in .account-side-links{grid-column:1/-1;display:flex;gap:7px;width:100%;min-width:0;margin-top:11px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .account-page-signed-in .account-side-links::-webkit-scrollbar{display:none}
+  .account-page-signed-in .account-side-links>a{display:flex;flex:0 0 auto;align-items:center;gap:7px;min-height:34px;margin:0;padding:7px 11px;border:1px solid #ffffff20;border-radius:20px;color:#f2eae3;font:11px Arial,sans-serif;white-space:nowrap;text-decoration:none}
+  .account-page-signed-in .account-side-links>a.current{border-color:#e3bd7c;background:#e3bd7c;color:#35191a}
+  .account-page-signed-in .account-side-links>a span{display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#ffffff25;font:9px Arial,sans-serif}
+  .account-page-signed-in .account-side-bottom{display:flex;grid-column:1/-1;align-items:center;gap:8px 14px;margin:9px 0 0;padding:9px 3px 0;border-top:1px solid #ffffff20}
+  .account-page-signed-in .account-side-bottom>a,.account-page-signed-in .account-side-bottom .account-signout{font-size:9px;white-space:nowrap}
+  .account-page-signed-in .account-side-bottom .account-signout{margin:0 0 0 auto}
+  .account-page-signed-in .account-dashboard-main{box-sizing:border-box;width:100%;max-width:100%;padding-right:14px;padding-left:14px}
+}
+@media(max-width:380px){
+  .account-page-signed-in{padding-top:70px}
+  .account-page-signed-in .account-side-nav{padding-right:11px;padding-left:11px}
+  .account-page-signed-in .account-side-links{gap:5px}
+  .account-page-signed-in .account-side-links>a{min-height:32px;padding:6px 9px;font-size:10px}
+  .account-page-signed-in .account-side-bottom{gap:8px 10px}
+  .account-page-signed-in .account-side-bottom>a,.account-page-signed-in .account-side-bottom .account-signout{font-size:8px}
+}
+.account-page-signed-in .account-side-links{display:grid;gap:3px}
+.account-page-signed-in .account-side-links>a{display:block;margin:3px 0;padding:13px 14px;border:0;border-radius:28px;color:#f2eae3;font:14px Georgia,serif;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.account-page-signed-in .account-side-links>a:hover{transform:translateX(3px);color:#fff}
+.account-page-signed-in .account-side-links>a.current{background:#e3bd7c;color:#35191a}
+.account-page-signed-in .account-side-links>a span{float:right;display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#ffffff25;font:9px Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){.account-page-signed-in .account-side-links>a{transition:none}}
