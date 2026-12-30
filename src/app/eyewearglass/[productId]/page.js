@@ -16,18 +16,13 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function ProductDetails({ params }) {
-  return params.then(({ productId }) => {
-    const product = eyewearProducts.find((item) => item.id.toLowerCase() === productId.toLowerCase());
-    if (!product) notFound();
-    return <EyewearProductDetail product={product} />;
-  });
-}
-
-export default function ProductPage({ params }) {
+export default async function ProductPage({ params }) {
+  const { productId } = await params;
+  const product = eyewearProducts.find((item) => item.id.toLowerCase() === productId.toLowerCase());
+  if (!product) notFound();
   return (
     <Suspense fallback={<main className="eyewear-detail-page" aria-busy="true" />}>
-      <ProductDetails params={params} />
+      <EyewearProductDetail product={product} />
     </Suspense>
   );
 }

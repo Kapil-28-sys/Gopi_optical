@@ -13,13 +13,9 @@ export async function generateMetadata({ params }) {
   return { title: product ? `${product.name} Sunglasses | Gopi Opticals` : "Sunglasses | Gopi Opticals", description: product?.description || "Explore the Gopi Opticals sunglasses collection." };
 }
 
-async function SunglassesById({ params }) {
+export default async function SunglassesProductPage({ params }) {
   const { productId } = await params;
   const product = sunglassesProducts.find((item) => item.id.toLowerCase() === productId.toLowerCase());
   if (!product) notFound();
-  return <SunglassesProductDetail product={product} />;
-}
-
-export default function SunglassesProductPage({ params }) {
-  return <Suspense fallback={<main className="sun-product-loading" aria-busy="true" />}><SunglassesById params={params} /></Suspense>;
+  return <Suspense fallback={<main className="sun-product-loading" aria-busy="true" />}><SunglassesProductDetail product={product} /></Suspense>;
 }

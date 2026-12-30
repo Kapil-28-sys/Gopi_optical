@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sunglassesProducts, sunglassesImage } from "../products";
 
@@ -13,6 +14,7 @@ const lensOptions = [
 ];
 
 export default function SunglassesProductDetail({ product }) {
+  const router = useRouter();
   const [saved, setSaved] = useState(false);
   const [added, setAdded] = useState(false);
   const [selectedLens, setSelectedLens] = useState("Polarized");
@@ -30,11 +32,14 @@ export default function SunglassesProductDetail({ product }) {
   }, [product]);
 
   useEffect(() => {
-    setActiveImage(0);
-    try {
-      const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
-      setSaved(Array.isArray(stored) && stored.includes(product.id));
-    } catch { setSaved(false); }
+    const timer = window.setTimeout(() => {
+      setActiveImage(0);
+      try {
+        const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
+        setSaved(Array.isArray(stored) && stored.includes(product.id));
+      } catch { setSaved(false); }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [product.id]);
 
   const detailSections = [
@@ -78,9 +83,18 @@ export default function SunglassesProductDetail({ product }) {
   };
 
   const addToBag = () => {
+    try {
+      const cart = JSON.parse(window.localStorage.getItem("gopi-cart") || "{}");
+      const lensDetails = JSON.parse(window.localStorage.getItem("gopi-cart-lens-details") || "{}");
+      cart[product.id] = (Number(cart[product.id]) || 0) + 1;
+      lensDetails[product.id] = { lensName: selectedLens, lensPrice: 0, powerType: "Sunglasses" };
+      window.localStorage.setItem("gopi-cart", JSON.stringify(cart));
+      window.localStorage.setItem("gopi-cart-lens-details", JSON.stringify(lensDetails));
+    } catch { /* Keep the flow usable if browser storage is unavailable. */ }
     setAdded(true);
     window.dispatchEvent(new CustomEvent("gopi:cart-change", { detail: { count: 1, productId: product.id } }));
     flyToHeader(window.matchMedia("(max-width: 767px)").matches ? ".mobile-cart-tab" : '.header-actions a[aria-label="Cart"]', "sun-cart-flight", "+1");
+    window.setTimeout(() => router.push("/cart"), 180);
   };
 
   return (

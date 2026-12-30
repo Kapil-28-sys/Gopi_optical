@@ -32,10 +32,13 @@ export default function EyewearPage() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    try {
-      const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
-      if (Array.isArray(stored)) setFavorites(stored);
-    } catch { /* Keep the demo list empty when storage cannot be read. */ }
+    const timer = window.setTimeout(() => {
+      try {
+        const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
+        if (Array.isArray(stored)) setFavorites(stored);
+      } catch { /* Keep the demo list empty when storage cannot be read. */ }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {

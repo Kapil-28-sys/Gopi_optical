@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 
 const groups = [
@@ -21,14 +21,14 @@ const groups = [
       { label: "Buying Guide", href: "/#buying-guide" },
       { label: "Frame Size", href: "/#frame-size" },
       { label: "Card EMI", href: "/#card-emi" },
-      { label: "Contact Us", href: "/#contact" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
     number: "03",
     title: "Gopi Opticals",
     links: [
-      { label: "About Us", href: "/#about" },
+      { label: "About Us", href: "/about" },
       { label: "Careers", href: "/#careers" },
       { label: "Refer & Earn", href: "/#refer" },
       { label: "Partner with Us", href: "/#partners" },
@@ -51,7 +51,7 @@ export default function Footer() {
         {groups.map((group) => (
           <nav className="footer-link-group" key={group.title} aria-label={group.title}>
             <h2><span>{group.number}</span>{group.title}</h2>
-            {group.links.map((link) => <Link key={link.label} href={link.href}>{link.label}<i aria-hidden="true">↗</i></Link>)}
+            {group.links.map((link) => <Link key={link.label} href={link.href}>{link.label}<i aria-hidden="true">â†—</i></Link>)}
           </nav>
         ))}
 
@@ -59,15 +59,16 @@ export default function Footer() {
           <span>THE GOPI OPTICALS EDIT</span>
           <h2>Find your<br /><em>good side.</em></h2>
           <p>A new point of view is just a frame away.</p>
-          <Link href="/eyewearglass">Explore eyewear <b aria-hidden="true">↗</b></Link>
+          <Link href="/eyewearglass">Explore eyewear <b aria-hidden="true">â†—</b></Link>
           <span className="footer-feature-orbit" aria-hidden="true">G</span>
         </section>
       </div>
 
       <div className="footer-bottom">
-        <span>© 2026 Gopi Opticals <i>·</i> Made to be seen.</span>
+        <span>Â© 2026 Gopi Opticals <i>Â·</i> Made to be seen.</span>
         <div><Link href="/#privacy">Privacy Policy</Link><Link href="/#terms">Terms &amp; Conditions</Link></div>
       </div>
     </footer>
   );
 }
+

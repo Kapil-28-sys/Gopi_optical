@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { eyewearProducts } from "../../eyewear/products";
+import LensSelectionModal from "./LensSelectionModal";
 
 const lensOptions = [
   { name: "Clear lenses", price: 0, note: "Everyday single vision" },
@@ -13,6 +15,7 @@ const lensOptions = [
 const formatPrice = (price) => `₹${price.toLocaleString("en-IN")}`;
 
 export default function EyewearProductDetail({ product }) {
+  const router = useRouter();
   const [selectedLens, setSelectedLens] = useState(lensOptions[0]);
   const [selectedSize, setSelectedSize] = useState(product.size);
   const [added, setAdded] = useState(false);
@@ -21,20 +24,23 @@ export default function EyewearProductDetail({ product }) {
   const [activeImage, setActiveImage] = useState(0);
   const [pincode, setPincode] = useState("");
   const [deliveryMessage, setDeliveryMessage] = useState("");
+  const [lensModalOpen, setLensModalOpen] = useState(false);
   const similarRailRef = useRef(null);
   const saveButtonRef = useRef(null);
-  const addButtonRef = useRef(null);
   const colorOptions = useMemo(() => eyewearProducts.filter((item, index, all) => all.findIndex((entry) => entry.color === item.color) === index).slice(0, 6), []);
   const galleryImages = useMemo(() => [product, ...eyewearProducts.filter((item) => item.id !== product.id).slice(0, 3)], [product]);
   const totalPrice = product.price + selectedLens.price;
   const similarProducts = useMemo(() => eyewearProducts.filter((item) => item.id !== product.id).sort((a, b) => Number(b.shape === product.shape) - Number(a.shape === product.shape)).slice(0, 8), [product]);
 
   useEffect(() => {
-    setActiveImage(0);
-    try {
-      const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
-      setSaved(Array.isArray(stored) && stored.includes(product.id));
-    } catch { setSaved(false); }
+    const timer = window.setTimeout(() => {
+      setActiveImage(0);
+      try {
+        const stored = JSON.parse(window.localStorage.getItem("gopi-wishlist") || "[]");
+        setSaved(Array.isArray(stored) && stored.includes(product.id));
+      } catch { setSaved(false); }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [product.id]);
 
   const toggleWishlist = () => {
@@ -66,31 +72,21 @@ export default function EyewearProductDetail({ product }) {
     window.setTimeout(() => target.classList.remove("wishlist-arrival"), 900);
   };
 
-  const addToBag = () => {
+  const addToBag = (lensSelection) => {
+    const selection = lensSelection || { powerType: "Zero power", lensName: selectedLens.name, lensPrice: selectedLens.price, rightPower: "", leftPower: "" };
+    try {
+      const cart = JSON.parse(window.localStorage.getItem("gopi-cart") || "{}");
+      cart[product.id] = (cart[product.id] || 0) + 1;
+      window.localStorage.setItem("gopi-cart", JSON.stringify(cart));
+      const lensDetails = JSON.parse(window.localStorage.getItem("gopi-cart-lens-details") || "{}");
+      lensDetails[product.id] = { ...selection, frameSize: selectedSize };
+      window.localStorage.setItem("gopi-cart-lens-details", JSON.stringify(lensDetails));
+    } catch { /* Keep the flow usable if browser storage is unavailable. */ }
     setAdded(true);
+    setSelectedLens({ name: selection.lensName, price: selection.lensPrice, note: selection.powerType });
+    setLensModalOpen(false);
     window.dispatchEvent(new CustomEvent("gopi:cart-change", { detail: { count: 1, productId: product.id } }));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !addButtonRef.current) return;
-    const target = document.querySelector(window.matchMedia("(max-width: 767px)").matches ? ".mobile-cart-tab" : '.header-actions a[aria-label="Cart"]');
-    if (!target) return;
-    const from = addButtonRef.current.getBoundingClientRect();
-    const to = target.getBoundingClientRect();
-    const flyer = document.createElement("span");
-    flyer.className = "cart-fly-item";
-    flyer.textContent = "+1";
-    flyer.style.left = `${from.left + from.width / 2 - 16}px`;
-    flyer.style.top = `${from.top + from.height / 2 - 16}px`;
-    document.body.appendChild(flyer);
-    target.classList.add("cart-arrival");
-    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-    const animation = flyer.animate([
-      { transform: "translate3d(0, 0, 0) scale(.7)", opacity: 0, offset: 0 },
-      { transform: "translate3d(0, -20px, 0) scale(1.08)", opacity: 1, offset: .16 },
-      { transform: `translate3d(${dx * .42}px, ${dy * .38 - 52}px, 0) scale(1)`, opacity: 1, offset: .58 },
-      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(.35)`, opacity: .1, offset: 1 },
-    ], { duration: 820, easing: "cubic-bezier(.2,.72,.18,1)", fill: "forwards" });
-    animation.onfinish = () => flyer.remove();
-    window.setTimeout(() => target.classList.remove("cart-arrival"), 850);
+    window.setTimeout(() => router.push("/cart"), 180);
   };
 
   const accordionRows = [
@@ -129,7 +125,7 @@ export default function EyewearProductDetail({ product }) {
           <section className="eyewear-detail-choice"><div className="eyewear-choice-heading"><h2>Frame color <strong>{product.color}</strong></h2></div><div className="eyewear-color-swatches">{colorOptions.map((option) => <Link key={option.id} href={`/eyewearglass/${option.id}`} className={`eyewear-color-swatch${option.id === product.id ? " selected" : ""}`} aria-label={`${option.color} frame`} aria-current={option.id === product.id ? "page" : undefined}><Image src={`https://images.pexels.com/photos/${option.image}/pexels-photo-${option.image}.jpeg?auto=compress&cs=tinysrgb&w=320`} alt="" fill sizes="(max-width: 760px) 25vw, 110px" /><span>{option.color}</span></Link>)}</div></section>
           <section className="eyewear-detail-choice"><div className="eyewear-choice-heading"><h2>Frame size</h2><span>SIZE GUIDE →</span></div><div className="eyewear-size-options">{["Small", "Medium", "Large"].map((size) => <button type="button" key={size} className={selectedSize === size ? "selected" : ""} onClick={() => setSelectedSize(size)}>{size}</button>)}</div></section>
           <div className="eyewear-detail-perks"><p><b>↻</b> 14 days exchange</p><p><b>✓</b> Easy returns</p><p><b>◇</b> 365 days warranty</p></div>
-          <div className="eyewear-detail-actions"><button ref={addButtonRef} className={`eyewear-detail-add${added ? " added" : ""}`} type="button" onClick={addToBag}><svg className="eyewear-add-cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>{added ? "ADDED TO DEMO BAG ✓" : `ADD TO BAG · ${formatPrice(totalPrice)}`}</span></button><button ref={saveButtonRef} className={`eyewear-detail-save${saved ? " saved" : ""}`} type="button" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved} onClick={toggleWishlist}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.4 4.4 0 0 1 8.5-1.5 4.4 4.4 0 0 1 8.5 1.5Z" /></svg></button></div>
+          <div className="eyewear-detail-actions"><button className="eyewear-detail-select-lenses" type="button" onClick={() => setLensModalOpen(true)}><span>SELECT LENSES</span><b>{formatPrice(totalPrice)} →</b></button><button ref={saveButtonRef} className={`eyewear-detail-save${saved ? " saved" : ""}`} type="button" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved} onClick={toggleWishlist}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.4 4.4 0 0 1 8.5-1.5 4.4 4.4 0 0 1 8.5 1.5Z" /></svg></button></div>
           {added && <p className="eyewear-detail-confirmation" role="status">{product.name} added to your demo bag.</p>}
         </aside>
       </section>
@@ -142,6 +138,9 @@ export default function EyewearProductDetail({ product }) {
         <div className="eyewear-similar-heading"><div><p>THE GOPI OPTICALS EDIT</p><h2>Similar frames</h2></div><div className="eyewear-similar-controls"><button type="button" aria-label="Scroll products left" onClick={() => similarRailRef.current?.scrollBy({ left: -360, behavior: "smooth" })}>←</button><button type="button" aria-label="Scroll products right" onClick={() => similarRailRef.current?.scrollBy({ left: 360, behavior: "smooth" })}>→</button></div></div>
         <div className="eyewear-similar-rail" ref={similarRailRef}>{similarProducts.map((item) => <Link className="eyewear-similar-card" key={item.id} href={`/eyewearglass/${item.id}`}><span className="eyewear-similar-image"><Image src={`https://images.pexels.com/photos/${item.image}/pexels-photo-${item.image}.jpeg?auto=compress&cs=tinysrgb&w=800`} alt={`${item.name} ${item.category.toLowerCase()}`} fill sizes="(max-width: 760px) 78vw, 25vw" /></span><small>{item.brand} / {item.shape}</small><strong>{item.name}</strong><b>{formatPrice(item.price)}</b></Link>)}</div>
       </section>
+      {lensModalOpen && <LensSelectionModal product={product} onClose={() => setLensModalOpen(false)} onAdd={addToBag} />}
     </main>
   );
 }
+
+
