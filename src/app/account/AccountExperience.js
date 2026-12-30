@@ -17,6 +17,7 @@ export default function AccountExperience() {
   const [wishlist, setWishlist] = useState([]);
   const [lastOrder, setLastOrder] = useState(null);
   const [cartCount, setCartCount] = useState(0);
+  const [activeSection, setActiveSection] = useState("overview");
   const [editOpen, setEditOpen] = useState(false);
   const [editPhoto, setEditPhoto] = useState("");
   const [editValues, setEditValues] = useState({ name: "", email: "", phone: "", address: "", city: "", state: "", postalCode: "" });
@@ -56,17 +57,6 @@ export default function AccountExperience() {
     setWishlist(next);
     window.dispatchEvent(new CustomEvent("gopi:wishlist-change", { detail: { productId: id, saved: false } }));
   }
-
-  useEffect(() => {
-    if (!account) return;
-    const sections = ["overview", "orders", "saved", "details"].map((id) => document.getElementById(id)).filter(Boolean);
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.2, 0.5] });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [account]);
 
   useEffect(() => {
     if (!editOpen) return;
@@ -118,8 +108,9 @@ export default function AccountExperience() {
       <div className="account-visual"><span className="account-visual-mark">G</span><p>GOPI OPTICALS / MEMBER STUDIO</p><h1>See the<br/><em>good in</em><br/>everything.</h1><span className="account-visual-caption">A clearer point of view starts here.</span><div className="account-sun-disc"/></div>
       <div className="account-panel">
         {account ? <div className="account-dashboard account-enter">
-          <aside className="account-side-nav"><span className="account-side-brand">Gopi<span>.</span></span><p>YOUR ACCOUNT</p><a className={activeSection === "overview" ? "current" : ""} aria-current={activeSection === "overview" ? "page" : undefined} href="#overview" onClick={() => setActiveSection("overview")}>Overview</a><a className={activeSection === "orders" ? "current" : ""} aria-current={activeSection === "orders" ? "page" : undefined} href="#orders" onClick={() => setActiveSection("orders")}>Orders</a><a className={activeSection === "saved" ? "current" : ""} aria-current={activeSection === "saved" ? "page" : undefined} href="#saved" onClick={() => setActiveSection("saved")}>Saved frames</a><a className={activeSection === "details" ? "current" : ""} aria-current={activeSection === "details" ? "page" : undefined} href="#details" onClick={() => setActiveSection("details")}>Personal details</a><div className="account-side-bottom"><Link href="/cart">Your bag ({cartCount})</Link><Link href="/eyewearglass">Eyeglasses</Link><Link href="/sunglasses">Sunglasses</Link><button className="account-signout" type="button" onClick={signOut}>Sign out <b>↗</b></button></div></aside>
+          <aside className="account-side-nav"><Link className="account-side-brand" href="/account">Gopi<span>.</span><small>MEMBER SPACE</small></Link><p>YOUR ACCOUNT</p><a className={activeSection === "overview" ? "current" : ""} href="#overview" onClick={() => setActiveSection("overview")}>Overview</a><a className={activeSection === "orders" ? "current" : ""} href="#orders" onClick={() => setActiveSection("orders")}>Orders</a><a className={activeSection === "saved" ? "current" : ""} href="#saved" onClick={() => setActiveSection("saved")}>Wishlist <span>{wishlist.length}</span></a><a className={activeSection === "details" ? "current" : ""} href="#details" onClick={() => setActiveSection("details")}>Personal details</a><div className="account-side-bottom"><Link href="/cart">Your bag ({cartCount})</Link><Link href="/eyewearglass">Eyeglasses</Link><Link href="/sunglasses">Sunglasses</Link><button className="account-signout" type="button" onClick={signOut}>Sign out <b>↗</b></button></div></aside>
           <div className="account-dashboard-main" id="overview">
+          <header className="account-overview-bar"><div><span>GOPI OPTICALS / MEMBER SPACE</span><h2>Your account overview</h2></div><Link href="/cart">Your bag ({cartCount}) <b>↗</b></Link></header>
           <section className="account-welcome"><div className="account-welcome-photo" style={account.photo ? { backgroundImage: `url(${account.photo})` } : undefined} aria-label={`${account.name}'s profile photo`} role="img"/><div><span>THE GOPI OPTICALS ACCOUNT</span><h1>Hello,<br/><em>{account.name}.</em></h1><p>Your frames, lenses and visits in one place.</p></div><Link href="/eyewearglass">Find your next frame <b>↗</b></Link></section>
           <section className="account-order-panel" id="orders"><h2>Latest order</h2>{lastOrder ? <><div className="account-order-product"><span className="account-order-glasses" aria-hidden="true">◯──◯</span><div><strong>Order {lastOrder.orderId}</strong><small>{new Date(lastOrder.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} · {lastOrder.payment}</small></div><b>{`₹${Number(lastOrder.total || 0).toLocaleString("en-IN")}`}</b></div><div className="account-order-steps"><span>Ordered</span><span>Preparing</span><span>Fitting</span><span>Ready</span></div><p className="account-demo-order-note">Demo order saved on this device. No store order was submitted.</p></> : <div className="account-order-empty"><span className="account-order-glasses" aria-hidden="true">◯──◯</span><p>Your first order will appear here.</p><Link href="/eyewearglass">Explore frames ↗</Link></div>}</section>
           <div className="account-dashboard-grid"><section className="account-section" id="details"><div className="account-section-heading"><h2>Your details</h2><span>PROFILE</span></div><div className="account-profile-row"><span>NAME</span><strong>{account.name}</strong></div><div className="account-profile-row"><span>EMAIL</span><strong>{account.email}</strong></div><div className="account-profile-row"><span>PHONE</span><strong>{account.phone || "Add a phone number"}</strong></div><div className="account-profile-row"><span>ADDRESS</span><strong>{[account.address, account.city, account.state, account.postalCode].filter(Boolean).join(", ") || "Add your delivery address"}</strong></div><button className="account-edit-details" type="button" onClick={openEditor}>{account.phone || account.address ? "Edit your details" : "Add your details"} <b>↗</b></button></section><section className="account-section account-home-trial"><div className="account-section-heading"><h2>Your Gopi edit</h2><span>DISCOVER</span></div><p>Find a frame that feels like it was made for you.</p><div><Link href="/eyewearglass">Shop eyeglasses ↗</Link><Link href="/sunglasses">Shop sunglasses ↗</Link></div></section></div>
