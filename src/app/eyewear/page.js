@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import EyewearCatalog from "./EyewearCatalog";
 
-export default function EyewearRedirectPage() {
-  redirect("/eyewearglass");
+export default function EyewearPage() {
+  return <EyewearCatalog />;
 }

@@ -16,13 +16,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default async function ProductPage({ params }) {
+async function ProductContent({ params }) {
   const { productId } = await params;
   const product = eyewearProducts.find((item) => item.id.toLowerCase() === productId.toLowerCase());
   if (!product) notFound();
+  return <EyewearProductDetail product={product} />;
+}
+
+export default function ProductPage({ params }) {
   return (
     <Suspense fallback={<main className="eyewear-detail-page" aria-busy="true" />}>
-      <EyewearProductDetail product={product} />
+      <ProductContent params={params} />
     </Suspense>
   );
 }

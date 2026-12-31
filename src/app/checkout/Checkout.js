@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -117,7 +117,7 @@ function CheckoutForm({ cart, onComplete }) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
     } catch {
-      setErrors({ form: "We couldn’t save your demo order. Check that browser storage is enabled and try again." });
+      setErrors({ form: "We couldnâ€™t save your demo order. Check that browser storage is enabled and try again." });
     }
   }
 
@@ -151,7 +151,7 @@ function CheckoutForm({ cart, onComplete }) {
             </p>
           )}
           <button className={styles.primary} type="submit">
-            {current.action}{step === 3 && ` · ${formatPrice(cart.payable)}`} <Icon name="arrow" size={20} />
+            {current.action}{step === 3 && ` Â· ${formatPrice(cart.payable)}`} <Icon name="arrow" size={20} />
           </button>
           {step === 0 && (
             <>
@@ -179,7 +179,7 @@ function EmptyCart() {
       <h1>Your cart is empty<span>.</span></h1>
       <p className={styles.help}>Choose a pair of frames to begin checkout.</p>
       <div className={styles.links}>
-        <Link className={styles.primary} href="/eyewearglass">Shop eyeglasses <Icon name="arrow" /></Link>
+        <Link className={styles.primary} href="/eyewear">Shop eyeglasses <Icon name="arrow" /></Link>
         <Link className={styles.secondary} href="/sunglasses">Shop sunglasses <Icon name="arrow" /></Link>
       </div>
     </section>
@@ -199,7 +199,7 @@ function Confirmation({ order }) {
         <div><dt>Payment method</dt><dd>{payment}</dd></div>
         <div className={styles.total}><dt>Order total</dt><dd>{formatPrice(total)}</dd></div>
       </dl>
-      <Link href="/eyewearglass" className={styles.primary}>Continue shopping <Icon name="arrow" /></Link>
+      <Link href="/eyewear" className={styles.primary}>Continue shopping <Icon name="arrow" /></Link>
     </section>
   );
 }
@@ -213,7 +213,7 @@ export default function Checkout() {
 
   return (
     <main className={styles.page} aria-busy={!cart.ready}>
-      {!cart.ready ? <p role="status" className="sr-only">Loading checkout…</p>
+      {!cart.ready ? <p role="status" className="sr-only">Loading checkoutâ€¦</p>
         : cart.itemCount ? <CheckoutForm cart={cart} onComplete={setOrder} />
         : order ? <Confirmation order={order} />
         : <EmptyCart />}

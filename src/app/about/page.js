@@ -93,7 +93,7 @@ export default function AboutPage() {
         ["Care that stays", "Visit us for a clean, a little adjustment or a friendly hello."],
       ].map(([title, text]) => <article key={title}><span className="about-eyebrow">The little things</span><h3>{title}</h3><p>{text}</p></article>)}</section>
 
-      <section className="about-end"><span className="about-eyebrow">Your next pair is waiting</span><h2>Come see<br />for yourself.</h2><Link href="/eyewearglass">Explore eyeglasses <span>↗</span></Link><Link href="/sunglasses">Explore sunglasses <span>↗</span></Link></section>
+      <section className="about-end"><span className="about-eyebrow">Your next pair is waiting</span><h2>Come see<br />for yourself.</h2><Link href="/eyewear">Explore eyeglasses <span>↗</span></Link><Link href="/sunglasses">Explore sunglasses <span>↗</span></Link></section>
     </main>
   );
 }

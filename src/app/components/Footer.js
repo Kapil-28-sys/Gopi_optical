@@ -6,7 +6,7 @@ const groups = [
     number: "01",
     title: "Explore",
     links: [
-      { label: "Eyeglasses", href: "/eyewearglass" },
+      { label: "Eyeglasses", href: "/eyewear" },
       { label: "Sunglasses", href: "/sunglasses" },
       { label: "Contact Lenses", href: "/#contact-lenses" },
       { label: "Special Powers", href: "/#special-powers" },
@@ -59,7 +59,7 @@ export default function Footer() {
           <span>THE GOPI OPTICALS EDIT</span>
           <h2>Find your<br /><em>good side.</em></h2>
           <p>A new point of view is just a frame away.</p>
-          <Link href="/eyewearglass">Explore eyewear <b aria-hidden="true">â†—</b></Link>
+          <Link href="/eyewear">Explore eyewear <b aria-hidden="true">â†—</b></Link>
           <span className="footer-feature-orbit" aria-hidden="true">G</span>
         </section>
       </div>

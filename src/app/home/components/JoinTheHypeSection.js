@@ -51,6 +51,7 @@ function HypeReel({ look, reduceMotion }) {
   }, [look.startAt, reduceMotion]);
 
   return (
+    <>
     <video
       ref={videoRef}
       className={`hype-reel-video${playing ? " is-playing" : ""}`}
@@ -70,6 +71,8 @@ function HypeReel({ look, reduceMotion }) {
       }}
       onPlaying={() => setPlaying(true)}
     />
+    <Image className={`hype-reel-poster${playing ? " is-playing" : ""}`} src={look.image} alt="" fill sizes="(max-width: 760px) 90vw, 25vw" />
+    </>
   );
 }
 

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { eyewearProducts } from "../../eyewear/products";
 import LensSelectionModal from "./LensSelectionModal";
+import BulkOrderButton from "../../components/BulkOrderButton";
 
 const lensOptions = [
   { name: "Clear lenses", price: 0, note: "Everyday single vision" },
@@ -110,7 +111,7 @@ export default function EyewearProductDetail({ product }) {
 
   return (
     <main className="eyewear-detail-page">
-      <div className="eyewear-detail-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/eyewearglass">Eyeglasses</Link><span>/</span><strong>{product.name}</strong></div>
+      <div className="eyewear-detail-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/eyewear">Eyeglasses</Link><span>/</span><strong>{product.name}</strong></div>
       <section className="eyewear-detail-layout">
         <div className="eyewear-detail-visual" aria-label={`${product.name} image gallery`}>
           <div className="eyewear-desktop-image-scroll" aria-label="Product images">
@@ -127,10 +128,11 @@ export default function EyewearProductDetail({ product }) {
           <p className="eyewear-detail-subtitle">{product.color} · {product.frameType} · {product.shape}</p>
           <div className="eyewear-detail-price">{formatPrice(totalPrice)}{product.oldPrice && <del>{formatPrice(product.oldPrice + selectedLens.price)}</del>}</div>
           <p className="eyewear-lens-promo">WITH {selectedLens.name.toUpperCase()}</p>
-          <section className="eyewear-detail-choice"><div className="eyewear-choice-heading"><h2>Frame color <strong>{product.color}</strong></h2></div><div className="eyewear-color-swatches">{colorOptions.map((option) => <Link key={option.id} href={`/eyewearglass/${option.id}`} className={`eyewear-color-swatch${option.id === product.id ? " selected" : ""}`} aria-label={`${option.color} frame`} aria-current={option.id === product.id ? "page" : undefined}><Image src={`https://images.pexels.com/photos/${option.image}/pexels-photo-${option.image}.jpeg?auto=compress&cs=tinysrgb&w=320`} alt="" fill sizes="(max-width: 760px) 25vw, 110px" /><span>{option.color}</span></Link>)}</div></section>
+          <section className="eyewear-detail-choice"><div className="eyewear-choice-heading"><h2>Frame color <strong>{product.color}</strong></h2></div><div className="eyewear-color-swatches">{colorOptions.map((option) => <Link key={option.id} href={`/eyewear/${option.id}`} className={`eyewear-color-swatch${option.id === product.id ? " selected" : ""}`} aria-label={`${option.color} frame`} aria-current={option.id === product.id ? "page" : undefined}><Image src={`https://images.pexels.com/photos/${option.image}/pexels-photo-${option.image}.jpeg?auto=compress&cs=tinysrgb&w=320`} alt="" fill sizes="(max-width: 760px) 25vw, 110px" /><span>{option.color}</span></Link>)}</div></section>
           <section className="eyewear-detail-choice"><div className="eyewear-choice-heading"><h2>Frame size</h2><span>SIZE GUIDE →</span></div><div className="eyewear-size-options">{["Small", "Medium", "Large"].map((size) => <button type="button" key={size} className={selectedSize === size ? "selected" : ""} onClick={() => setSelectedSize(size)}>{size}</button>)}</div></section>
           <div className="eyewear-detail-perks"><p><b>↻</b> 14 days exchange</p><p><b>✓</b> Easy returns</p><p><b>◇</b> 365 days warranty</p></div>
           <div className="eyewear-detail-actions"><button className="eyewear-detail-select-lenses" type="button" onClick={() => setLensModalOpen(true)}><span>SELECT LENSES</span><b>{formatPrice(totalPrice)} →</b></button><button ref={saveButtonRef} className={`eyewear-detail-save${saved ? " saved" : ""}`} type="button" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved} onClick={toggleWishlist}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.4 4.4 0 0 1 8.5-1.5 4.4 4.4 0 0 1 8.5 1.5Z" /></svg></button></div>
+          <BulkOrderButton product={product} kind="eyewear" image={`https://images.pexels.com/photos/${product.image}/pexels-photo-${product.image}.jpeg?auto=compress&cs=tinysrgb&w=700`} />
           {added && <p className="eyewear-detail-confirmation" role="status">{product.name} added to your demo bag.</p>}
         </aside>
       </section>
@@ -141,7 +143,7 @@ export default function EyewearProductDetail({ product }) {
       </section>
       <section className="eyewear-similar-section" aria-label="Similar eyewear products">
         <div className="eyewear-similar-heading"><div><p>THE GOPI OPTICALS EDIT</p><h2>Similar frames</h2></div><div className="eyewear-similar-controls"><button type="button" aria-label="Scroll products left" onClick={() => similarRailRef.current?.scrollBy({ left: -360, behavior: "smooth" })}>←</button><button type="button" aria-label="Scroll products right" onClick={() => similarRailRef.current?.scrollBy({ left: 360, behavior: "smooth" })}>→</button></div></div>
-        <div className="eyewear-similar-rail" ref={similarRailRef}>{similarProducts.map((item) => <Link className="eyewear-similar-card" key={item.id} href={`/eyewearglass/${item.id}`}><span className="eyewear-similar-image"><Image src={`https://images.pexels.com/photos/${item.image}/pexels-photo-${item.image}.jpeg?auto=compress&cs=tinysrgb&w=800`} alt={`${item.name} ${item.category.toLowerCase()}`} fill sizes="(max-width: 760px) 78vw, 25vw" /></span><small>{item.brand} / {item.shape}</small><strong>{item.name}</strong><b>{formatPrice(item.price)}</b></Link>)}</div>
+        <div className="eyewear-similar-rail" ref={similarRailRef}>{similarProducts.map((item) => <Link className="eyewear-similar-card" key={item.id} href={`/eyewear/${item.id}`}><span className="eyewear-similar-image"><Image src={`https://images.pexels.com/photos/${item.image}/pexels-photo-${item.image}.jpeg?auto=compress&cs=tinysrgb&w=800`} alt={`${item.name} ${item.category.toLowerCase()}`} fill sizes="(max-width: 760px) 78vw, 25vw" /></span><small>{item.brand} / {item.shape}</small><strong>{item.name}</strong><b>{formatPrice(item.price)}</b></Link>)}</div>
       </section>
       {lensModalOpen && <LensSelectionModal product={product} onClose={() => setLensModalOpen(false)} onAdd={addToBag} />}
     </main>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sunglassesProducts, sunglassesImage } from "../products";
+import BulkOrderButton from "../../components/BulkOrderButton";
 
 const price = (value) => `₹${value.toLocaleString("en-IN")}`;
 const lensOptions = [
@@ -111,6 +112,7 @@ export default function SunglassesProductDetail({ product }) {
           <div className="sun-style-options"><span>MORE FROM THE SUN EDIT</span><div>{styleOptions.map((item) => <Link href={`/sunglasses/${item.id}`} key={item.id} aria-label={`${item.name}, ${item.color}`} title={`${item.name} · ${item.color}`}><Image src={sunglassesImage(item, 220)} alt="" fill sizes="72px" /></Link>)}</div></div>
           <div className="sun-lens-picker"><div className="sun-lens-heading"><p>CHOOSE YOUR LENS</p><span>PERSONALIZE YOUR PAIR</span></div><div className="sun-lens-options">{lensOptions.map(({ name, note }, index) => <button type="button" key={name} className={selectedLens === name ? "selected" : ""} aria-pressed={selectedLens === name} onClick={() => setSelectedLens(name)}><span className="sun-lens-copy"><strong>{name}</strong><small>{note}</small></span><b aria-hidden="true">{selectedLens === name ? "✓" : `0${index + 1}`}</b></button>)}</div></div>
           <div className="sun-detail-buttons"><button className="sun-bag-button sun-detail-action-source" type="button" onClick={addToBag}>{added ? "ADDED TO YOUR SUN KIT ✓" : "ADD TO SUN KIT"}<span>↗</span></button><button className={`sun-save-button${saved ? " saved" : ""}`} type="button" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved} onClick={toggleSaved}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.4 4.4 0 0 1 8.5-1.5 4.4 4.4 0 0 1 8.5 1.5Z" /></svg></button></div>
+          <BulkOrderButton product={product} kind="sunglasses" image={sunglassesImage(product, 700)} />
           <p className="sun-shipping-line">☼ &nbsp; Free delivery · 14-day easy exchange</p>
         </aside>
       </section>
